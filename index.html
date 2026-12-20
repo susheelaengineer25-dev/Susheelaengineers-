@@ -1,0 +1,2918 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Susheela Engineers | Waterproofing, Flooring &amp; Civil Solutions</title>
+    <meta
+      name="description"
+      content="Susheela Engineers provides reliable chemical waterproofing, terrace cool-roof coatings, sump rectification, marble polishing, plastering, electrical services, solar panel cleaning, and pest control."
+    />
+    <meta property="og:title" content="Susheela Engineers | Waterproofing, Flooring &amp; Civil Solutions" />
+    <meta
+      property="og:description"
+      content="Quality civil contracting and home protection services. Book a free site visit and get your best quote directly on WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0F2942" />
+
+    <!-- Fonts: Outfit (display) + DM Sans (body) + Noto Sans Telugu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                DEFAULT: '#0F2942',
+                dark: '#0A1D30',
+                light: '#1A3E63',
+                tint: '#EDF2F7',
+              },
+              ambercta: {
+                DEFAULT: '#F59E0B',
+                hover: '#D97706',
+                light: '#FEF3C7',
+              },
+              canvas: '#F8FAFC',
+            },
+            fontFamily: {
+              display: ['"Outfit"', 'system-ui', 'sans-serif'],
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            },
+            boxShadow: {
+              card: '0 1px 2px rgba(15, 41, 66, 0.04), 0 8px 24px -12px rgba(15, 41, 66, 0.12)',
+              cardHover: '0 4px 10px rgba(15, 41, 66, 0.06), 0 18px 34px -14px rgba(15, 41, 66, 0.18)',
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <!-- Leaflet.js Map Picker CDN (OpenStreetMap, no API key needed) -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+
+    <style>
+      /* Keep custom CSS minimal: typography smoothing, reveal transitions, comparison slider, and WhatsApp pulse */
+      html {
+        font-family: 'DM Sans', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+        color: #0F2942;
+        background-color: #FFFFFF;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      h1, h2, h3, h4, .font-display {
+        font-family: 'Outfit', 'Noto Sans Telugu', system-ui, sans-serif;
+      }
+
+      html[lang="te"] body,
+      html[lang="te"] h1,
+      html[lang="te"] h2,
+      html[lang="te"] h3,
+      html[lang="te"] h4 {
+        font-family: 'Noto Sans Telugu', 'DM Sans', system-ui, sans-serif;
+        letter-spacing: 0;
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      /* Single-underline subtle nav hover */
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 2px;
+        background-color: #F59E0B;
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .nav-link:hover::after,
+      .nav-link:focus-visible::after {
+        transform: scaleX(1);
+      }
+
+      /* Compositor-only scroll reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1), transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Interactive Before & After range overlay */
+      .compare-range {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+        cursor: ew-resize;
+      }
+      .compare-range:focus-visible {
+        outline: 2px solid #F59E0B;
+        outline-offset: 2px;
+      }
+      .compare-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 48px;
+        height: 48px;
+        background: transparent;
+        border: 0;
+        cursor: ew-resize;
+      }
+      .compare-range::-moz-range-thumb {
+        width: 48px;
+        height: 48px;
+        background: transparent;
+        border: 0;
+        cursor: ew-resize;
+      }
+
+      /* Floating WhatsApp subtle pulse ring */
+      @keyframes waPulse {
+        0% {
+          transform: scale(1);
+          opacity: 0.55;
+        }
+        75% {
+          transform: scale(1.48);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1.48);
+          opacity: 0;
+        }
+      }
+      .wa-pulse-ring {
+        animation: waPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+
+      /* Image fallback visibility helper */
+      .img-fallback {
+        display: none;
+      }
+      .img-failed .img-fallback {
+        display: flex;
+      }
+      .img-failed img {
+        display: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .wa-pulse-ring {
+          animation: none;
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-navy antialiased overflow-x-hidden">
+    <!-- Slim Seasonal / Combo Offer Banner (above sticky header) -->
+    <div
+      id="combo-offer-banner"
+      role="region"
+      aria-label="Seasonal combo offer"
+      class="relative bg-ambercta text-navy border-b border-ambercta-hover/30 z-50"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 pr-10 flex items-center justify-center text-center">
+        <p data-i18n="banner.combo" class="text-xs sm:text-sm font-semibold leading-snug">
+          ✨ Combo Offer: Book Terrace Waterproofing + Sump Cleaning together &amp; get our best package quote!
+        </p>
+      </div>
+      <button
+        type="button"
+        id="offer-banner-close"
+        aria-label="Dismiss offer banner"
+        class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-7 h-7 rounded-md hover:bg-navy/10 inline-flex items-center justify-center text-navy transition-colors focus-visible:outline-2 focus-visible:outline-navy"
+      >
+        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- ================================================================
+         1. STICKY HEADER (Strict 3-zone contract, <= 64px height)
+         ================================================================ -->
+    <header
+      id="site-header"
+      class="sticky top-0 z-40 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-200"
+    >
+      <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 md:gap-8">
+        <!-- Zone 1: Brand Wordmark -->
+        <a
+          href="#top"
+          class="inline-flex items-center gap-2 text-navy font-display font-bold text-base sm:text-xl tracking-tight whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ambercta rounded-md"
+        >
+          <span
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-navy text-white inline-flex items-center justify-center shrink-0"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 11L12 4l9 7" />
+              <path d="M5 10v10h14V10" />
+              <path d="M9 15h6" stroke="#F59E0B" />
+              <path d="M9 18h6" stroke="#F59E0B" />
+            </svg>
+          </span>
+          <span class="truncate max-w-[140px] sm:max-w-none">Susheela Engineers</span>
+        </a>
+
+        <!-- Zone 2: Primary Navigation (Desktop) -->
+        <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#services" data-i18n="nav.services" class="nav-link hover:text-navy transition-colors whitespace-nowrap shrink-0">Services</a>
+          <a href="#our-work" data-i18n="nav.work" class="nav-link hover:text-navy transition-colors whitespace-nowrap shrink-0">Our Work</a>
+          <a href="#reviews" data-i18n="nav.reviews" class="nav-link hover:text-navy transition-colors whitespace-nowrap shrink-0">Reviews</a>
+          <a href="#quote" data-i18n="nav.quote" class="nav-link hover:text-navy transition-colors whitespace-nowrap shrink-0">Get Quote</a>
+        </nav>
+
+        <!-- Zone 3: Language Toggle + Primary Action + Mobile Menu Trigger -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- EN | తెలుగు Language Toggle -->
+          <div
+            role="group"
+            aria-label="Language switcher"
+            class="inline-flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200 shrink-0"
+          >
+            <button
+              type="button"
+              data-lang-btn="en"
+              aria-pressed="true"
+              class="lang-toggle-btn h-8 px-2 sm:px-2.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap bg-navy text-white"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              data-lang-btn="te"
+              aria-pressed="false"
+              class="lang-toggle-btn h-8 px-2 sm:px-2.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap text-slate-700 hover:text-navy"
+            >
+              తెలుగు
+            </button>
+          </div>
+
+          <a
+            href="tel:+919985135154"
+            data-phone-link
+            class="inline-flex items-center justify-center gap-1.5 sm:gap-2 h-10 px-3 sm:px-5 rounded-lg bg-ambercta hover:bg-ambercta-hover text-navy font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+          >
+            <i data-lucide="phone" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-i18n="nav.callNow" class="hidden sm:inline">Call Now</span>
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-navy hover:bg-canvas transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambercta"
+          >
+            <i data-lucide="menu" class="w-5 h-5" id="menu-icon-open" aria-hidden="true"></i>
+            <i data-lucide="x" class="w-5 h-5 hidden" id="menu-icon-close" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div
+        id="mobile-nav"
+        class="hidden lg:hidden bg-white border-b border-slate-200 shadow-lg"
+      >
+        <nav aria-label="Mobile navigation" class="px-4 py-3 flex flex-col">
+          <a href="#services" class="mobile-nav-link py-3 px-2 text-base font-medium text-navy border-b border-slate-100 flex items-center justify-between">
+            <span data-i18n="nav.services">Services</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400" aria-hidden="true"></i>
+          </a>
+          <a href="#our-work" class="mobile-nav-link py-3 px-2 text-base font-medium text-navy border-b border-slate-100 flex items-center justify-between">
+            <span data-i18n="nav.work">Our Work</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400" aria-hidden="true"></i>
+          </a>
+          <a href="#reviews" class="mobile-nav-link py-3 px-2 text-base font-medium text-navy border-b border-slate-100 flex items-center justify-between">
+            <span data-i18n="nav.reviews">Reviews</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400" aria-hidden="true"></i>
+          </a>
+          <a href="#quote" class="mobile-nav-link py-3 px-2 text-base font-medium text-navy flex items-center justify-between">
+            <span data-i18n="nav.quote">Get Quote</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400" aria-hidden="true"></i>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ================================================================
+           2. HERO SECTION
+           ================================================================ -->
+      <section class="relative bg-navy overflow-hidden">
+        <!-- Full-bleed Architectural Background Image with Measured Scrim -->
+        <div class="absolute inset-0">
+          <!-- SWAP PHOTO: Replace src below with your own wide hero project photograph -->
+          <img
+            src="/src/assets/images/hero_waterproofing_terrace_1797735433853.jpg"
+            alt="Freshly waterproofed white elastomeric cool-roof terrace overlooking the city skyline at sunrise"
+            referrerpolicy="no-referrer"
+            onerror="this.parentElement.classList.add('img-failed')"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="img-fallback absolute inset-0 bg-gradient-to-br from-navy-dark via-navy to-navy-light items-center justify-center"></div>
+          <!-- Deep navy gradient scrim for guaranteed AA+ contrast -->
+          <div
+            class="absolute inset-0"
+            style="background: linear-gradient(105deg, rgba(10, 29, 48, 0.94) 0%, rgba(15, 41, 66, 0.86) 48%, rgba(15, 41, 66, 0.45) 100%);"
+            aria-hidden="true"
+          ></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-18 sm:pb-20 lg:pt-20 lg:pb-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Left Column: Headline, Subtitle & CTAs -->
+            <div class="lg:col-span-7">
+              <p data-i18n="hero.eyebrow" class="text-ambercta font-semibold text-sm tracking-wide mb-4">
+                Susheela Engineers · Civil Contracting &amp; Home Services
+              </p>
+
+              <h1 data-i18n="hero.headline" class="font-display font-bold text-white leading-[1.08] tracking-tight text-balance" style="font-size: clamp(2.15rem, 4.4vw, 3.65rem);">
+                Reliable Waterproofing, Flooring &amp; Civil Solutions
+              </h1>
+
+              <p data-i18n="hero.subtitle" class="mt-5 text-slate-200 text-base sm:text-lg leading-relaxed max-w-xl">
+                Engineered leak protection, mirror-finish flooring, exterior restoration, and essential home maintenance delivered with quality materials and clean workmanship that lasts.
+              </p>
+
+              <!-- Hero CTAs -->
+              <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5">
+                <a
+                  href="#quote"
+                  class="inline-flex items-center justify-center gap-2.5 h-12 sm:h-13 px-7 rounded-xl bg-ambercta hover:bg-ambercta-hover text-navy font-bold text-base transition-all duration-200 shadow-lg hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span data-i18n="hero.ctaPrimary">Book Free Site Visit</span>
+                  <i data-lucide="arrow-down-right" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+                </a>
+
+                <a
+                  href="https://wa.me/919985135154"
+                  data-whatsapp-link
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2.5 h-12 sm:h-13 px-7 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm font-semibold text-base transition-all duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambercta"
+                >
+                  <svg class="w-5 h-5 shrink-0 fill-[#25D366]" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+                  </svg>
+                  <span data-i18n="hero.ctaWhatsapp">Chat on WhatsApp</span>
+                </a>
+              </div>
+
+              <!-- Quiet unboxed metadata line -->
+              <div class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-slate-300">
+                <span data-i18n="hero.trust1">Free Site Inspection</span>
+                <span aria-hidden="true" class="text-slate-500">·</span>
+                <span data-i18n="hero.trust2">Graded Civil Materials</span>
+                <span aria-hidden="true" class="text-slate-500">·</span>
+                <span data-i18n="hero.trust3">Residential &amp; Commercial</span>
+              </div>
+            </div>
+
+            <!-- Right Column (Desktop) / Below Buttons (Mobile): Clean Hero Image -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl overflow-hidden border border-ambercta/30 bg-navy-dark shadow-2xl ring-1 ring-white/10">
+                <img
+                  src="hero-banner.jpg"
+                  alt="Susheela Engineers Waterproofing &amp; Civil Works"
+                  class="w-full aspect-[4/3] object-cover object-center block"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Badges Strip (Right below Hero) -->
+      <section class="bg-white border-b border-slate-200" aria-label="Trust badges">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-ambercta/15 text-navy inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <i data-lucide="clipboard-check" class="w-5 h-5 text-ambercta-hover"></i>
+              </span>
+              <span data-i18n="trust.inspection" class="text-sm font-semibold text-navy leading-snug">Free Site Inspection</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-ambercta/15 text-navy inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <i data-lucide="shield-check" class="w-5 h-5 text-ambercta-hover"></i>
+              </span>
+              <span data-i18n="trust.materials" class="text-sm font-semibold text-navy leading-snug">Quality Materials (Fosroc / SBR)</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-ambercta/15 text-navy inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <i data-lucide="clock" class="w-5 h-5 text-ambercta-hover"></i>
+              </span>
+              <span data-i18n="trust.ontime" class="text-sm font-semibold text-navy leading-snug">On-Time Completion</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-ambercta/15 text-navy inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <i data-lucide="award" class="w-5 h-5 text-ambercta-hover"></i>
+              </span>
+              <span data-i18n="trust.warranty" class="text-sm font-semibold text-navy leading-snug">Warranty Support</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full-width Trust Strip immediately below Hero -->
+      <section class="bg-canvas border-b border-slate-200" aria-label="Service highlights">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            <div class="lg:border-r lg:border-slate-200 lg:pr-6">
+              <p class="font-display font-bold text-2xl sm:text-3xl text-navy tabular-nums">8+</p>
+              <p class="mt-1 text-sm text-slate-600">Core civil &amp; home services under one team</p>
+            </div>
+            <div class="lg:border-r lg:border-slate-200 lg:pr-6">
+              <p class="font-display font-bold text-2xl sm:text-3xl text-navy">Free</p>
+              <p class="mt-1 text-sm text-slate-600">On-site problem inspection before quoting</p>
+            </div>
+            <div class="lg:border-r lg:border-slate-200 lg:pr-6">
+              <p class="font-display font-bold text-2xl sm:text-3xl text-navy tabular-nums">5.0 ★</p>
+              <p class="mt-1 text-sm text-slate-600">Rated by homeowners for clean execution</p>
+            </div>
+            <div>
+              <p class="font-display font-bold text-2xl sm:text-3xl text-navy">Direct</p>
+              <p class="mt-1 text-sm text-slate-600">WhatsApp quotes with zero middlemen</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           3. SERVICES SHOWCASE (8 Core Services)
+           ================================================================ -->
+      <section id="services" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 reveal">
+            <div class="max-w-2xl">
+              <p data-i18n="services.eyebrow" class="text-ambercta-hover font-semibold text-sm mb-2">Our Services</p>
+              <h2 data-i18n="services.heading" class="font-display font-bold text-navy tracking-tight text-balance" style="font-size: clamp(1.75rem, 3.2vw, 2.5rem);">
+                Complete Protection &amp; Finish for Every Surface
+              </h2>
+              <p data-i18n="services.subtitle" class="mt-3 text-slate-600 text-base leading-relaxed">
+                From stopping persistent roof seepage to mirror-polishing marble floors and maintaining solar installations, tap any service below to pre-fill your free inspection request.
+              </p>
+            </div>
+            <a
+              href="#quote"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-ambercta-hover transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
+            >
+              <span data-i18n="services.customLink">Request a custom site visit</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- Services Grid (all 8 requested services, clean visual hierarchy) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+            <!-- 01. Chemical Waterproofing -->
+            <button
+              type="button"
+              data-select-service="Chemical Waterproofing"
+              class="service-card reveal group text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:border-ambercta/60 hover:-translate-y-1 transition-all duration-200 flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambercta"
+            >
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-navy text-ambercta inline-flex items-center justify-center group-hover:bg-ambercta group-hover:text-navy transition-colors duration-200 shrink-0">
+                  <i data-lucide="droplets" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-medium text-slate-400 tabular-nums">01</span>
+              </div>
+              <h3 data-i18n="svc.chemical.title" class="font-display font-bold text-lg text-navy leading-snug">
+                Chemical Waterproofing
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+                Deep-penetrating crystalline and polymer treatments that seal cracks, damp walls, bathrooms, basements, and expansion joints.
+              </p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-ambercta-hover transition-colors">
+                <span data-i18n="common.getQuote">Get quote</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <!-- 02. Terrace Coating & Cool Roof -->
+            <button
+              type="button"
+              data-select-service="Terrace Coating & Cool Roof"
+              class="service-card reveal group text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:border-ambercta/60 hover:-translate-y-1 transition-all duration-200 flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambercta"
+            >
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-navy text-ambercta inline-flex items-center justify-center group-hover:bg-ambercta group-hover:text-navy transition-colors duration-200 shrink-0">
+                  <i data-lucide="sun" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-medium text-slate-400 tabular-nums">02</span>
+              </div>
+              <h3 data-i18n="svc.terrace.title" class="font-display font-bold text-lg text-navy leading-snug">
+                Terrace Coating &amp; Cool Roof
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+                Seamless UV-resistant elastomeric coatings that stop monsoon roof leakage and reflect solar heat to keep top floors cooler.
+              </p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-ambercta-hover transition-colors">
+                <span data-i18n="common.getQuote">Get quote</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <!-- 03. Sump & Tank Leakage Rectification -->
+            <button
+              type="button"
+              data-select-service="Sump & Tank Leakage Rectification"
+              class="service-card reveal group text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:border-ambercta/60 hover:-translate-y-1 transition-all duration-200 flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambercta"
+            >
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-navy text-ambercta inline-flex items-center justify-center group-hover:bg-ambercta group-hover:text-navy transition-colors duration-200 shrink-0">
+                  <i data-lucide="waves" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-medium text-slate-400 tabular-nums">03</span>
+              </div>
+              <h3 data-i18n="svc.sump.title" class="font-display font-bold text-lg text-navy leading-snug">
+                Sump &amp; Tank Leakage Rectification
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+                Food-grade, watertight interior sealing and cove fillet reinforcement for underground sumps and overhead concrete water tanks.
+              </p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-ambercta-hover transition-colors">
+                <span data-i18n="common.getQuote">Get quote</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <!-- 04. Marble Flooring & Polishing -->
+            <button
+              type="button"
+              data-select-service="Marble Flooring & Polishing"
+              class="service-card reveal group text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:border-ambercta/60 hover:-translate-y-1 transition-all duration-200 flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambercta"
+            >
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-navy text-ambercta inline-flex items-center justify-center group-hover:bg-ambercta group-hover:text-navy transition-colors duration-200 shrink-0">
+                  <i data-lucide="layers" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-medium text-slate-400 tabular-nums">04</span>
+              </div>
+              <h3 data-i18n="svc.marble.title" class="font-display font-bold text-lg text-navy leading-snug">
+                Marble Flooring &amp; Polishing
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+                Precision marble laying, joint filling, diamond grinding, and mirror buffing that restores faded stone floors to showroom gloss.
+              </p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-ambercta-hover transition-colors">
+                <span data-i18n="common.getQuote">Get quote</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <!-- 05. Plastering & Elevation Work -->
+            <button
+              type="button"
+              data-select-service="Plastering & Elevation Work"
+              class="service-card reveal group text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:border-ambercta/60 hover:-translate-y-1 transition-all duration-200 flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambercta"
+            >
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-navy text-ambercta inline-flex items-center justify-center group-hover:bg-ambercta group-hover:text-navy transition-colors duration-200 shrink-0">
+                  <i data-lucide="building-2" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-medium text-slate-400 tabular-nums">05</span>
+              </div>
+              <h3 data-i18n="svc.plaster.title" class="font-display font-bold text-lg text-navy leading-snug">
+                Plastering &amp; Elevation Work
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+                Smooth interior plastering, crack-repaired exterior walls, and sharp modern facade elevation finishes built for weather durability.
+              </p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-ambercta-hover transition-colors">
+                <span data-i18n="common.getQuote">Get quote</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <!-- 06. Electrical Services -->
+            <button
+              type="button"
+              data-select-service="Electrical Services"
+              class="service-card reveal group text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:border-ambercta/60 hover:-translate-y-1 transition-all duration-200 flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambercta"
+            >
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-navy text-ambercta inline-flex items-center justify-center group-hover:bg-ambercta group-hover:text-navy transition-colors duration-200 shrink-0">
+                  <i data-lucide="zap" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-medium text-slate-400 tabular-nums">06</span>
+              </div>
+              <h3 data-i18n="svc.electrical.title" class="font-display font-bold text-lg text-navy leading-snug">
+                Electrical Services
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+                Safe residential and commercial wiring, distribution board setup, lighting fixtures, earthing checks, and fault rectification.
+              </p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-ambercta-hover transition-colors">
+                <span data-i18n="common.getQuote">Get quote</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <!-- 07. Solar Panel Cleaning -->
+            <button
+              type="button"
+              data-select-service="Solar Panel Cleaning"
+              class="service-card reveal group text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:border-ambercta/60 hover:-translate-y-1 transition-all duration-200 flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambercta"
+            >
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-navy text-ambercta inline-flex items-center justify-center group-hover:bg-ambercta group-hover:text-navy transition-colors duration-200 shrink-0">
+                  <i data-lucide="grid-2x2" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-medium text-slate-400 tabular-nums">07</span>
+              </div>
+              <h3 data-i18n="svc.solar.title" class="font-display font-bold text-lg text-navy leading-snug">
+                Solar Panel Cleaning
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+                Scratch-free soft-brush washing that removes dust, soot, and bird droppings to recover peak daily solar power output safely.
+              </p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-ambercta-hover transition-colors">
+                <span data-i18n="common.getQuote">Get quote</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
+              </span>
+            </button>
+
+            <!-- 08. Pest Control -->
+            <button
+              type="button"
+              data-select-service="Pest Control"
+              class="service-card reveal group text-left bg-white border border-slate-200 rounded-2xl p-6 shadow-card hover:shadow-cardHover hover:border-ambercta/60 hover:-translate-y-1 transition-all duration-200 flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambercta"
+            >
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="w-12 h-12 rounded-xl bg-navy text-ambercta inline-flex items-center justify-center group-hover:bg-ambercta group-hover:text-navy transition-colors duration-200 shrink-0">
+                  <i data-lucide="shield-check" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <span class="text-xs font-medium text-slate-400 tabular-nums">08</span>
+              </div>
+              <h3 data-i18n="svc.pest.title" class="font-display font-bold text-lg text-navy leading-snug">
+                Pest Control
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+                Targeted termite barriers, anti-wood-borer protection, and family-safe general pest treatments for homes, flats, and offices.
+              </p>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-ambercta-hover transition-colors">
+                <span data-i18n="common.getQuote">Get quote</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true"></i>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           4. INTERACTIVE BEFORE & AFTER SHOWCASE
+           ================================================================ -->
+      <section id="our-work" class="py-16 sm:py-24 bg-canvas border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-2xl mb-10 reveal">
+            <p data-i18n="work.eyebrow" class="text-ambercta-hover font-semibold text-sm mb-2">Our Work</p>
+            <h2 data-i18n="work.heading" class="font-display font-bold text-navy tracking-tight text-balance" style="font-size: clamp(1.75rem, 3.2vw, 2.5rem);">
+              See the Difference Proper Preparation Makes
+            </h2>
+            <p data-i18n="work.subtitle" class="mt-3 text-slate-600 text-base leading-relaxed">
+              Drag or swipe the divider below to compare weathered concrete seepage before treatment with a seamless, heat-reflective waterproof finish.
+            </p>
+          </div>
+
+          <!-- Primary Before / After Drag Slider Card -->
+          <div class="reveal bg-white rounded-3xl border border-slate-200 shadow-card overflow-hidden p-3 sm:p-5">
+            <div
+              id="comparison-container"
+              class="relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/9] max-h-[560px] rounded-2xl overflow-hidden select-none bg-navy-dark touch-pan-y"
+              aria-label="Before and after terrace waterproofing comparison"
+            >
+              <!-- AFTER Image (Right / Base Layer) -->
+              <!-- SWAP PHOTO: Replace src below with your real AFTER site photo -->
+              <img
+                id="compare-after-img"
+                src="/src/assets/images/terrace_after_coated_1797735436610.jpg"
+                alt="After: Seamless white elastomeric waterproof terrace coating with sealed parapet cove joints"
+                referrerpolicy="no-referrer"
+                draggable="false"
+                onerror="this.parentElement.classList.add('img-failed')"
+                class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+              />
+
+              <!-- BEFORE Image (Left / Clipped Layer using clip-path for GPU smoothness) -->
+              <div
+                id="compare-before-layer"
+                class="absolute inset-0 w-full h-full pointer-events-none"
+                style="clip-path: inset(0 50% 0 0); will-change: clip-path;"
+              >
+                <!-- SWAP PHOTO: Replace src below with your real BEFORE site photo -->
+                <img
+                  id="compare-before-img"
+                  src="/src/assets/images/terrace_before_damage_1797735435333.jpg"
+                  alt="Before: Aged concrete terrace showing cracks, damp seepage stains, and peeling mortar"
+                  referrerpolicy="no-referrer"
+                  draggable="false"
+                  class="w-full h-full object-cover"
+                />
+                <!-- Subtle dark contrast tint on left so before label reads crisply -->
+                <div class="absolute inset-0 bg-navy-dark/10" aria-hidden="true"></div>
+              </div>
+
+              <!-- Fallback if images fail -->
+              <div class="img-fallback absolute inset-0 bg-gradient-to-br from-navy-dark via-navy to-navy-light text-white flex-col items-center justify-center p-6 text-center">
+                <i data-lucide="image" class="w-10 h-10 text-ambercta mb-3" aria-hidden="true"></i>
+                <p class="font-display font-bold text-lg">Before &amp; After Site Photo Comparison</p>
+                <p class="text-sm text-slate-300 mt-1">Add your project photos to compare results side by side.</p>
+              </div>
+
+              <!-- Corner Labels (High contrast scrim, zero loud candy pills) -->
+              <div
+                class="pointer-events-none absolute top-4 left-4 px-3 py-1.5 rounded-lg bg-navy-dark/80 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold tracking-wide"
+              >
+                Before · Cracked &amp; Seeping
+              </div>
+              <div
+                class="pointer-events-none absolute top-4 right-4 px-3 py-1.5 rounded-lg bg-navy/85 backdrop-blur-sm text-white text-xs sm:text-sm font-semibold tracking-wide"
+              >
+                After · Waterproofed &amp; Sealed
+              </div>
+
+              <!-- Draggable Divider Line & Handle -->
+              <div
+                id="compare-handle"
+                class="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-[0_0_12px_rgba(15,41,66,0.65)]"
+                style="left: 50%;"
+              >
+                <div
+                  class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-ambercta text-navy border-2 border-white shadow-xl flex items-center justify-center"
+                >
+                  <i data-lucide="move-horizontal" class="w-5 h-5" aria-hidden="true"></i>
+                </div>
+              </div>
+
+              <!-- Accessible Native Range Input Covering Container -->
+              <label for="compare-slider" class="sr-only">Drag to compare before and after waterproofing results</label>
+              <input
+                id="compare-slider"
+                type="range"
+                min="5"
+                max="95"
+                value="50"
+                step="1"
+                class="compare-range absolute inset-0 w-full h-full opacity-0 z-10 m-0"
+              />
+            </div>
+
+            <!-- Caption & Quick Position Controls -->
+            <div class="pt-4 pb-1 px-1 sm:px-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <h3 class="font-display font-bold text-lg text-navy">Terrace Waterproofing &amp; Cool Roof Coating</h3>
+                <p class="text-sm text-slate-600 mt-0.5">
+                  Crack-filling, polymer primer, waterproof cove joint sealing, and reflective elastomeric top coats.
+                </p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0" role="group" aria-label="Quick comparison views">
+                <button
+                  type="button"
+                  data-compare-preset="85"
+                  class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 text-navy hover:bg-canvas transition-colors whitespace-nowrap"
+                >
+                  View Before
+                </button>
+                <button
+                  type="button"
+                  data-compare-preset="50"
+                  class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 text-navy hover:bg-canvas transition-colors whitespace-nowrap"
+                >
+                  Split 50/50
+                </button>
+                <button
+                  type="button"
+                  data-compare-preset="15"
+                  class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-200 text-navy hover:bg-canvas transition-colors whitespace-nowrap"
+                >
+                  View After
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Project Gallery (3 completed finish cards) -->
+          <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1: Marble Flooring & Polishing -->
+            <article class="reveal group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-card hover:shadow-cardHover transition-all duration-200 flex flex-col">
+              <div class="relative aspect-[4/3] overflow-hidden bg-navy">
+                <!-- SWAP PHOTO: Replace with your real marble polishing project photo -->
+                <img
+                  src="/src/assets/images/marble_flooring_polish_1797735437497.jpg"
+                  alt="Mirror-finished polished white marble floor inside a sunlit residential living room"
+                  referrerpolicy="no-referrer"
+                  onerror="this.parentElement.classList.add('img-failed')"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div class="img-fallback absolute inset-0 bg-gradient-to-br from-navy to-navy-light text-white items-center justify-center p-4 text-center">
+                  <span class="font-display font-semibold">Marble Polishing Showcase</span>
+                </div>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <p class="text-xs font-medium text-slate-500">Flooring · Mirror Diamond Buff</p>
+                <h3 class="mt-1 font-display font-bold text-lg text-navy">Marble Flooring &amp; Polishing</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
+                  Even lippage removal, color-matched joint grouting, and high-gloss crystallization finish.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 2: Sump & Tank Rectification -->
+            <article class="reveal group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-card hover:shadow-cardHover transition-all duration-200 flex flex-col">
+              <div class="relative aspect-[4/3] overflow-hidden bg-navy">
+                <!-- SWAP PHOTO: Replace with your real sump tank waterproofing photo -->
+                <img
+                  src="/src/assets/images/sump_tank_waterproofing_1797735437259.jpg"
+                  alt="Clean waterproofed underground concrete water sump with seamless crystalline grey coating"
+                  referrerpolicy="no-referrer"
+                  onerror="this.parentElement.classList.add('img-failed')"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div class="img-fallback absolute inset-0 bg-gradient-to-br from-navy to-navy-light text-white items-center justify-center p-4 text-center">
+                  <span class="font-display font-semibold">Sump &amp; Tank Sealing</span>
+                </div>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <p class="text-xs font-medium text-slate-500">Water Storage · Crystalline Barrier</p>
+                <h3 class="mt-1 font-display font-bold text-lg text-navy">Sump &amp; Tank Rectification</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
+                  Leak-proof interior coating with chamfered corner fillets safe for drinking water storage.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 3: Plastering & Elevation Work -->
+            <article class="reveal group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-card hover:shadow-cardHover transition-all duration-200 flex flex-col">
+              <div class="relative aspect-[4/3] overflow-hidden bg-navy">
+                <!-- SWAP PHOTO: Replace with your real exterior elevation project photo -->
+                <img
+                  src="/src/assets/images/exterior_elevation_work_1797735439036.jpg"
+                  alt="Freshly plastered and painted modern residential home facade with crisp balcony lines"
+                  referrerpolicy="no-referrer"
+                  onerror="this.parentElement.classList.add('img-failed')"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div class="img-fallback absolute inset-0 bg-gradient-to-br from-navy to-navy-light text-white items-center justify-center p-4 text-center">
+                  <span class="font-display font-semibold">Plastering &amp; Elevation</span>
+                </div>
+              </div>
+              <div class="p-5 flex-1 flex flex-col">
+                <p class="text-xs font-medium text-slate-500">Exterior · Weatherproof Finish</p>
+                <h3 class="mt-1 font-display font-bold text-lg text-navy">Plastering &amp; Elevation Work</h3>
+                <p class="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
+                  Plumb-straight exterior plaster, drip-mould detailing, and crisp multi-storey architectural lines.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- "How It Works" 3-Step Strip (Right above Quote Form) -->
+      <section class="py-12 sm:py-14 bg-canvas border-t border-slate-200" aria-label="How it works">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 reveal">
+            <p data-i18n="how.eyebrow" class="text-ambercta-hover font-semibold text-sm mb-1.5">Simple Process</p>
+            <h2 data-i18n="how.heading" class="font-display font-bold text-navy tracking-tight text-2xl sm:text-3xl">
+              How It Works
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 reveal">
+            <!-- Step 1 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex items-start gap-4">
+              <span class="w-10 h-10 rounded-xl bg-navy text-ambercta font-display font-bold text-sm inline-flex items-center justify-center shrink-0 tabular-nums">
+                01
+              </span>
+              <div class="min-w-0">
+                <p data-i18n="how.step1Label" class="text-xs font-semibold uppercase tracking-wide text-ambercta-hover">Step 1</p>
+                <h3 data-i18n="how.step1Title" class="font-display font-bold text-navy text-lg leading-snug mt-0.5">
+                  Send Request
+                </h3>
+                <p data-i18n="how.step1Desc" class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                  Select service &amp; location on WhatsApp
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex items-start gap-4">
+              <span class="w-10 h-10 rounded-xl bg-navy text-ambercta font-display font-bold text-sm inline-flex items-center justify-center shrink-0 tabular-nums">
+                02
+              </span>
+              <div class="min-w-0">
+                <p data-i18n="how.step2Label" class="text-xs font-semibold uppercase tracking-wide text-ambercta-hover">Step 2</p>
+                <h3 data-i18n="how.step2Title" class="font-display font-bold text-navy text-lg leading-snug mt-0.5">
+                  Free Site Visit
+                </h3>
+                <p data-i18n="how.step2Desc" class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                  We inspect the problem at your site
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex items-start gap-4">
+              <span class="w-10 h-10 rounded-xl bg-navy text-ambercta font-display font-bold text-sm inline-flex items-center justify-center shrink-0 tabular-nums">
+                03
+              </span>
+              <div class="min-w-0">
+                <p data-i18n="how.step3Label" class="text-xs font-semibold uppercase tracking-wide text-ambercta-hover">Step 3</p>
+                <h3 data-i18n="how.step3Title" class="font-display font-bold text-navy text-lg leading-snug mt-0.5">
+                  Best Quote &amp; Work
+                </h3>
+                <p data-i18n="how.step3Desc" class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                  Clear estimate &amp; on-time completion
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           5. SMART PROBLEM-SELECTION & WHATSAPP QUOTE FORM (No Exact Prices)
+           ================================================================ -->
+      <section id="quote" class="py-16 sm:py-24 bg-navy text-white relative overflow-hidden">
+        <!-- Subtle architectural grid pattern -->
+        <div
+          class="pointer-events-none absolute inset-0 opacity-[0.05]"
+          style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 48px 48px;"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <!-- Left Column: Honest Process & Direct Contact -->
+            <div class="lg:col-span-5 reveal">
+              <p data-i18n="quote.eyebrow" class="text-ambercta font-semibold text-sm mb-2">Free Site Inspection</p>
+              <h2 data-i18n="quote.heading" class="font-display font-bold text-white tracking-tight text-balance" style="font-size: clamp(1.85rem, 3.3vw, 2.6rem);">
+                Get Your Best Quote Directly on WhatsApp
+              </h2>
+              <p data-i18n="quote.subtitle" class="mt-4 text-slate-300 text-base leading-relaxed">
+                Every building surface and leak path is different. Share your service requirement below and your formatted request opens directly in WhatsApp—no long typing needed.
+              </p>
+
+              <ol class="mt-8 space-y-6">
+                <li class="flex gap-4">
+                  <span class="w-9 h-9 rounded-lg bg-white/10 border border-white/15 text-ambercta font-display font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">
+                    01
+                  </span>
+                  <div>
+                    <h3 class="font-display font-semibold text-white text-base">Select Your Problem or Service</h3>
+                    <p class="mt-1 text-sm text-slate-300 leading-relaxed">
+                      Tell us the approximate area and your locality so our engineer prepares the right checklist.
+                    </p>
+                  </div>
+                </li>
+                <li class="flex gap-4">
+                  <span class="w-9 h-9 rounded-lg bg-white/10 border border-white/15 text-ambercta font-display font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">
+                    02
+                  </span>
+                  <div>
+                    <h3 class="font-display font-semibold text-white text-base">Quick On-Site Assessment</h3>
+                    <p class="mt-1 text-sm text-slate-300 leading-relaxed">
+                      We inspect moisture levels, cracks, slope, or floor condition at a time that suits you.
+                    </p>
+                  </div>
+                </li>
+                <li class="flex gap-4">
+                  <span class="w-9 h-9 rounded-lg bg-white/10 border border-white/15 text-ambercta font-display font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">
+                    03
+                  </span>
+                  <div>
+                    <h3 class="font-display font-semibold text-white text-base">Clear Estimate &amp; Material Grade</h3>
+                    <p class="mt-1 text-sm text-slate-300 leading-relaxed">
+                      Receive honest pricing options matched to your structure and preferred durability.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="mt-9 pt-7 border-t border-white/15 flex flex-col sm:flex-row sm:items-center gap-4 text-sm text-slate-200">
+                <a
+                  href="tel:+919985135154"
+                  data-phone-link
+                  class="inline-flex items-center gap-2 font-semibold hover:text-ambercta transition-colors tabular-nums"
+                >
+                  <i data-lucide="phone-call" class="w-4 h-4 text-ambercta shrink-0" aria-hidden="true"></i>
+                  <span data-phone-display>+91 99851 35154</span>
+                </a>
+                <span class="hidden sm:inline text-white/30" aria-hidden="true">·</span>
+                <span class="text-slate-300">Direct engineer response</span>
+              </div>
+            </div>
+
+            <!-- Right Column: Interactive WhatsApp Quote Form Card -->
+            <div class="lg:col-span-7 reveal">
+              <form
+                id="whatsapp-quote-form"
+                novalidate
+                class="bg-white text-navy rounded-3xl p-6 sm:p-8 lg:p-9 shadow-2xl border border-slate-100"
+              >
+                <h3 data-i18n="form.title" class="font-display font-bold text-xl sm:text-2xl text-navy">
+                  Request a Free Inspection
+                </h3>
+                <p data-i18n="form.subtitle" class="mt-1.5 text-sm text-slate-600">
+                  Fill in the quick details below—we open a ready-to-send WhatsApp message for you.
+                </p>
+
+                <div class="mt-6 space-y-5">
+                  <!-- Service / Problem Dropdown -->
+                  <div>
+                    <label for="service-select" class="block text-sm font-semibold text-navy mb-2">
+                      <span data-i18n="form.serviceLabel">Select Service / Problem</span> <span class="text-ambercta-hover">*</span>
+                    </label>
+                    <div class="relative">
+                      <select
+                        id="service-select"
+                        name="service"
+                        required
+                        class="w-full h-12 pl-4 pr-10 rounded-xl border border-slate-300 bg-canvas text-navy text-base focus:bg-white focus:border-navy focus:outline-none focus:ring-2 focus:ring-ambercta/40 transition-colors appearance-none"
+                      >
+                        <option value="" selected disabled data-i18n="form.chooseService">Choose a service...</option>
+                        <option value="Chemical Waterproofing" data-i18n="svc.chemical.title">Chemical Waterproofing</option>
+                        <option value="Terrace Coating & Cool Roof" data-i18n="svc.terrace.title">Terrace Coating &amp; Cool Roof</option>
+                        <option value="Bathroom Leakage & Waterproofing" data-i18n="svc.bathroom.title">Bathroom Leakage &amp; Waterproofing</option>
+                        <option value="Sump & Tank Leakage Rectification" data-i18n="svc.sump.title">Sump &amp; Tank Leakage Rectification</option>
+                        <option value="Crack Filling & Painting" data-i18n="svc.crack.title">Crack Filling &amp; Painting</option>
+                        <option value="Marble Flooring & Polishing" data-i18n="svc.marble.title">Marble Flooring &amp; Polishing</option>
+                        <option value="Plastering & Elevation Work" data-i18n="svc.plaster.title">Plastering &amp; Elevation Work</option>
+                        <option value="Electrical Services" data-i18n="svc.electrical.title">Electrical Services</option>
+                        <option value="Solar Panel Cleaning" data-i18n="svc.solar.title">Solar Panel Cleaning</option>
+                        <option value="Pest Control" data-i18n="svc.pest.title">Pest Control</option>
+                        <option value="Multiple Services / General Inquiry" data-i18n="svc.multiple.title">Multiple Services / General Inquiry</option>
+                      </select>
+                      <i
+                        data-lucide="chevron-down"
+                        class="w-5 h-5 text-slate-500 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"
+                        aria-hidden="true"
+                      ></i>
+                    </div>
+                  </div>
+
+                  <!-- Dynamic Measurement / Quantity + Location Grid -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div id="dynamic-field-wrapper">
+                      <label id="dynamic-field-label" for="area-input" class="block text-sm font-semibold text-navy mb-2">
+                        Approximate Area (sq. ft.)
+                      </label>
+
+                      <!-- Text Input Mode (Area, Solar, Tank, Electrical) -->
+                      <input
+                        id="area-input"
+                        name="area"
+                        type="text"
+                        inputmode="numeric"
+                        placeholder="e.g., 1200 sq. ft."
+                        class="w-full h-12 px-4 rounded-xl border border-slate-300 bg-canvas text-navy placeholder:text-slate-400 text-base tabular-nums focus:bg-white focus:border-navy focus:outline-none focus:ring-2 focus:ring-ambercta/40 transition-colors"
+                      />
+
+                      <!-- Dropdown Mode (Bathroom count, Pest Control property size) -->
+                      <div id="dynamic-select-wrapper" class="relative hidden">
+                        <select
+                          id="dynamic-select"
+                          name="measurement_select"
+                          class="w-full h-12 pl-4 pr-10 rounded-xl border border-slate-300 bg-canvas text-navy text-base focus:bg-white focus:border-navy focus:outline-none focus:ring-2 focus:ring-ambercta/40 transition-colors appearance-none"
+                        >
+                        </select>
+                        <i
+                          data-lucide="chevron-down"
+                          class="w-5 h-5 text-slate-500 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"
+                          aria-hidden="true"
+                        ></i>
+                      </div>
+
+                      <!-- Quick-tap mobile area presets (shown only for sq. ft. services) -->
+                      <div id="area-presets" class="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Quick area presets">
+                        <button type="button" data-area-preset="500" class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 hover:bg-navy hover:text-white text-slate-700 transition-colors tabular-nums">500</button>
+                        <button type="button" data-area-preset="1000" class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 hover:bg-navy hover:text-white text-slate-700 transition-colors tabular-nums">1,000</button>
+                        <button type="button" data-area-preset="1500" class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 hover:bg-navy hover:text-white text-slate-700 transition-colors tabular-nums">1,500</button>
+                        <button type="button" data-area-preset="2500+" class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 hover:bg-navy hover:text-white text-slate-700 transition-colors tabular-nums">2,500+</button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label for="location-input" class="block text-sm font-semibold text-navy mb-2">
+                        <span data-i18n="form.locationLabel">Location / Area</span> <span class="text-ambercta-hover">*</span>
+                      </label>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <input
+                          id="location-input"
+                          name="location"
+                          type="text"
+                          required
+                          placeholder="e.g., Jayanagar, 4th Block"
+                          class="min-w-[160px] flex-1 h-12 px-4 rounded-xl border border-slate-300 bg-canvas text-navy placeholder:text-slate-400 text-base focus:bg-white focus:border-navy focus:outline-none focus:ring-2 focus:ring-ambercta/40 transition-colors"
+                        />
+                        <button
+                          type="button"
+                          id="use-location-btn"
+                          data-i18n="form.useLocation"
+                          class="h-12 px-3 rounded-xl border border-slate-300 bg-canvas hover:bg-navy hover:text-white hover:border-navy text-navy text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambercta"
+                        >
+                          &#x1F4CD; Pick on Map / Use Current Location
+                        </button>
+                      </div>
+                      <p id="location-status" class="hidden mt-2 text-xs leading-snug"></p>
+                    </div>
+                  </div>
+
+                  <!-- Optional Problem Note -->
+                  <div>
+                    <label for="note-input" class="block text-sm font-semibold text-navy mb-2">
+                      <span data-i18n="form.noteLabel">Short Note About the Problem</span> <span data-i18n="form.optional" class="text-slate-400 font-normal">(Optional)</span>
+                    </label>
+                    <textarea
+                      id="note-input"
+                      name="note"
+                      rows="3"
+                      placeholder="e.g., Ceiling dampness during heavy rain near the staircase, terrace is 8 years old..."
+                      class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-canvas text-navy placeholder:text-slate-400 text-base leading-relaxed focus:bg-white focus:border-navy focus:outline-none focus:ring-2 focus:ring-ambercta/40 transition-colors resize-y"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <!-- Required Honest Pricing Note -->
+                <div class="mt-5 flex items-start gap-2.5 rounded-xl bg-canvas border border-slate-200 px-4 py-3 text-sm text-slate-600">
+                  <i data-lucide="info" class="w-4 h-4 text-navy shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <p data-i18n="form.pricingNote" class="leading-snug">
+                    Exact cost depends on site condition &amp; material grade. Get the best price after a quick inspection.
+                  </p>
+                </div>
+
+                <!-- Inline Validation Message -->
+                <p id="form-error" role="alert" class="hidden mt-4 text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5"></p>
+
+                <!-- Inline Success Fallback Message -->
+                <div id="form-success" role="status" class="hidden mt-4 text-sm text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3">
+                  <p class="font-semibold">Opening WhatsApp with your formatted quote request...</p>
+                  <p class="mt-1 text-emerald-800">
+                    If WhatsApp did not open automatically,
+                    <a id="whatsapp-fallback-link" href="https://wa.me/919985135154" target="_blank" rel="noopener noreferrer" class="underline font-semibold">tap here to send your message</a>.
+                  </p>
+                </div>
+
+                <!-- Preferred Visit Date & Time Slot -->
+                <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="visit-date-input" class="block text-sm font-semibold text-navy mb-2">
+                      <span data-i18n="form.visitDateLabel">Preferred Visit Date</span>
+                      <span data-i18n="form.optional" class="font-normal text-slate-500">(Optional)</span>
+                    </label>
+                    <input
+                      type="date"
+                      id="visit-date-input"
+                      name="visitDate"
+                      class="w-full h-12 px-4 rounded-xl border border-slate-300 bg-canvas text-navy text-sm sm:text-base focus:bg-white focus:border-navy focus:outline-none focus:ring-2 focus:ring-ambercta/40 transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label for="visit-time-select" data-i18n="form.visitTimeLabel" class="block text-sm font-semibold text-navy mb-2">
+                      Preferred Time Slot
+                    </label>
+                    <div class="relative">
+                      <select
+                        id="visit-time-select"
+                        name="visitTime"
+                        class="w-full h-12 pl-4 pr-10 rounded-xl border border-slate-300 bg-canvas text-navy text-sm sm:text-base focus:bg-white focus:border-navy focus:outline-none focus:ring-2 focus:ring-ambercta/40 transition-colors appearance-none"
+                      >
+                        <option value="Any Time" data-i18n="form.slotAny">Any Time</option>
+                        <option value="Morning 9 AM – 12 PM" data-i18n="form.slotMorning">Morning 9 AM – 12 PM</option>
+                        <option value="Afternoon 12 PM – 4 PM" data-i18n="form.slotAfternoon">Afternoon 12 PM – 4 PM</option>
+                        <option value="Evening 4 PM – 7 PM" data-i18n="form.slotEvening">Evening 4 PM – 7 PM</option>
+                      </select>
+                      <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" aria-hidden="true"></i>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Urgent / Active Leakage Priority Toggle -->
+                <div class="mt-4">
+                  <label
+                    for="urgent-leakage-checkbox"
+                    class="flex items-start gap-2.5 rounded-xl border border-ambercta/40 bg-ambercta/10 px-3.5 py-2.5 cursor-pointer select-none hover:bg-ambercta/15 transition-colors"
+                  >
+                    <input
+                      type="checkbox"
+                      id="urgent-leakage-checkbox"
+                      name="urgentLeakage"
+                      class="mt-0.5 h-4 w-4 rounded border-ambercta-hover text-red-600 accent-red-600 focus:ring-2 focus:ring-ambercta/50 shrink-0 cursor-pointer"
+                    />
+                    <span data-i18n="form.urgentLeakage" class="text-xs sm:text-sm font-semibold text-navy leading-snug">
+                      🚨 Urgent / Active Leakage (Need Quick Visit)
+                    </span>
+                  </label>
+                </div>
+
+                <!-- Optional WhatsApp Tips & Combo Offers Opt-In -->
+                <div class="mt-4">
+                  <label for="wa-updates-checkbox" class="flex items-start gap-2.5 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      id="wa-updates-checkbox"
+                      name="waUpdates"
+                      checked
+                      class="mt-0.5 h-4 w-4 rounded border-slate-300 text-navy accent-navy focus:ring-2 focus:ring-ambercta/50 shrink-0 cursor-pointer"
+                    />
+                    <span data-i18n="form.updatesOptIn" class="text-xs sm:text-sm text-slate-700 leading-snug">
+                      Send me occasional seasonal tips &amp; combo offers on WhatsApp
+                    </span>
+                  </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button
+                  type="submit"
+                  class="mt-5 w-full h-14 px-6 rounded-xl bg-ambercta hover:bg-ambercta-hover text-navy font-bold text-base sm:text-lg transition-all duration-200 shadow-lg hover:-translate-y-0.5 flex items-center justify-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                >
+                  <svg class="w-5 h-5 shrink-0 fill-navy" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+                  </svg>
+                  <span><span data-i18n="form.submitBtn">Get Best Quote on WhatsApp</span></span>
+                </button>
+
+                <!-- Tiny Save Number Tip -->
+                <p data-i18n="form.saveNumberTip" class="mt-3 text-center text-xs text-slate-500 leading-relaxed">
+                  Tip: Save our number for free seasonal waterproofing reminders &amp; quick help anytime.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           6. GOOGLE REVIEWS & TRUST SECTION
+           ================================================================ -->
+      <section id="reviews" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 reveal">
+            <div class="max-w-2xl">
+              <p data-i18n="reviews.eyebrow" class="text-ambercta-hover font-semibold text-sm mb-2">Customer Reviews</p>
+              <h2 data-i18n="reviews.heading" class="font-display font-bold text-navy tracking-tight text-balance" style="font-size: clamp(1.75rem, 3.2vw, 2.5rem);">
+                Trusted by Homeowners &amp; Property Managers
+              </h2>
+              <p data-i18n="reviews.subtitle" class="mt-3 text-slate-600 text-base leading-relaxed">
+                Straightforward engineering, neat site cleanup, and dependable follow-through after every job.
+              </p>
+            </div>
+
+            <a
+              href="https://maps.app.goo.gl/MPJdomFwjBu35jTUA?g_st=aw"
+              data-review-link
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-xl bg-navy hover:bg-navy-light text-white font-semibold text-sm transition-colors whitespace-nowrap shrink-0 self-start md:self-auto shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambercta"
+            >
+              <i data-lucide="star" class="w-4 h-4 fill-ambercta text-ambercta shrink-0" aria-hidden="true"></i>
+              <span data-i18n="reviews.ctaBtn">Review Us on Google</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-slate-300 shrink-0" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- ============================================================
+               LIVE GOOGLE REVIEWS WIDGET EMBED CONTAINER
+               Paste your free Elfsight, SociableKIT, or Google Reviews
+               widget embed snippet directly inside the div below.
+               The 3 review cards below stay visible as a reliable fallback.
+               ============================================================ -->
+          <div id="live-google-reviews" class="empty:hidden mb-10"></div>
+
+          <!-- 3 5-Star Review Cards (always visible fallback) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Review 1 -->
+            <article class="reveal bg-canvas border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-card hover:shadow-cardHover transition-shadow duration-200">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="flex items-center gap-0.5 text-ambercta" aria-label="5 out of 5 stars">
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  </div>
+                  <span class="text-xs font-medium text-slate-500">Google Review</span>
+                </div>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  &ldquo;Our top-floor bedroom ceiling leaked every monsoon despite two quick patch jobs earlier. Susheela Engineers cleaned the slab, sealed every corner joint properly, and applied the white cool-roof coating. Completely dry through heavy rains and noticeably cooler indoors.&rdquo;
+                </p>
+              </div>
+              <div class="mt-6 pt-5 border-t border-slate-200/80">
+                <p class="font-display font-bold text-navy text-base">Ramesh Kulkarni</p>
+                <p class="text-xs text-slate-500 mt-0.5">Homeowner · Terrace Coating &amp; Waterproofing</p>
+              </div>
+            </article>
+
+            <!-- Review 2 -->
+            <article class="reveal bg-canvas border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-card hover:shadow-cardHover transition-shadow duration-200">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="flex items-center gap-0.5 text-ambercta" aria-label="5 out of 5 stars">
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  </div>
+                  <span class="text-xs font-medium text-slate-500">Google Review</span>
+                </div>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  &ldquo;We noticed our underground sump losing water overnight. Their team came for inspection the same week, showed us the exact hairline cracks, and finished the crystalline waterproofing cleanly on schedule. Zero seepage since then and very fair pricing.&rdquo;
+                </p>
+              </div>
+              <div class="mt-6 pt-5 border-t border-slate-200/80">
+                <p class="font-display font-bold text-navy text-base">Priya Nair</p>
+                <p class="text-xs text-slate-500 mt-0.5">Apartment Secretary · Sump &amp; Tank Rectification</p>
+              </div>
+            </article>
+
+            <!-- Review 3 -->
+            <article class="reveal bg-canvas border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-card hover:shadow-cardHover transition-shadow duration-200">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="flex items-center gap-0.5 text-ambercta" aria-label="5 out of 5 stars">
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-current" aria-hidden="true"></i>
+                  </div>
+                  <span class="text-xs font-medium text-slate-500">Google Review</span>
+                </div>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  &ldquo;Booked them for old marble floor polishing and exterior plaster touch-ups before moving in. The floor looks brand new with a clean mirror reflection, and they left the whole house spotless every evening. Will definitely call them again for solar panel cleaning.&rdquo;
+                </p>
+              </div>
+              <div class="mt-6 pt-5 border-t border-slate-200/80">
+                <p class="font-display font-bold text-navy text-base">Suresh Reddy</p>
+                <p class="text-xs text-slate-500 mt-0.5">Villa Owner · Marble Polishing &amp; Plastering</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           7. QUICK HELP / COMMON PROBLEMS FAQ SECTION
+           ================================================================ -->
+      <section id="faq" class="py-16 sm:py-24 bg-canvas border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+            <p data-i18n="faq.eyebrow" class="text-ambercta-hover font-semibold text-sm mb-2">Quick Help</p>
+            <h2 data-i18n="faq.heading" class="font-display font-bold text-navy tracking-tight text-balance" style="font-size: clamp(1.75rem, 3.2vw, 2.5rem);">
+              Frequently Asked Questions
+            </h2>
+            <p data-i18n="faq.subtitle" class="mt-3 text-slate-600 text-base leading-relaxed">
+              Common questions about our inspection process, timelines, materials, and warranty support.
+            </p>
+          </div>
+
+          <div class="space-y-3 reveal" id="faq-accordion">
+            <!-- FAQ Item 1 -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <button
+                type="button"
+                class="faq-toggle w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy"
+                aria-expanded="false"
+                aria-controls="faq-answer-1"
+              >
+                <span data-i18n="faq.q1" class="font-display font-bold text-navy text-base sm:text-lg leading-snug">
+                  Is the site inspection free?
+                </span>
+                <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-ambercta-hover shrink-0 transition-transform duration-200" aria-hidden="true"></i>
+              </button>
+              <div id="faq-answer-1" class="faq-panel hidden px-5 sm:px-6 pb-5 pt-0 border-t border-slate-100">
+                <p data-i18n="faq.a1" class="pt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Yes, we offer a free site visit and inspection before giving the final estimate.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <button
+                type="button"
+                class="faq-toggle w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy"
+                aria-expanded="false"
+                aria-controls="faq-answer-2"
+              >
+                <span data-i18n="faq.q2" class="font-display font-bold text-navy text-base sm:text-lg leading-snug">
+                  How long does waterproofing work take?
+                </span>
+                <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-ambercta-hover shrink-0 transition-transform duration-200" aria-hidden="true"></i>
+              </button>
+              <div id="faq-answer-2" class="faq-panel hidden px-5 sm:px-6 pb-5 pt-0 border-t border-slate-100">
+                <p data-i18n="faq.a2" class="pt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Most bathroom and terrace waterproofing jobs are typically completed in 1 to 3 days depending on the area and site condition.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <button
+                type="button"
+                class="faq-toggle w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy"
+                aria-expanded="false"
+                aria-controls="faq-answer-3"
+              >
+                <span data-i18n="faq.q3" class="font-display font-bold text-navy text-base sm:text-lg leading-snug">
+                  Which materials do you use?
+                </span>
+                <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-ambercta-hover shrink-0 transition-transform duration-200" aria-hidden="true"></i>
+              </button>
+              <div id="faq-answer-3" class="faq-panel hidden px-5 sm:px-6 pb-5 pt-0 border-t border-slate-100">
+                <p data-i18n="faq.a3" class="pt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  We generally use trusted brands like Fosroc, SBR, and quality waterproofing chemicals suited to each problem.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <button
+                type="button"
+                class="faq-toggle w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy"
+                aria-expanded="false"
+                aria-controls="faq-answer-4"
+              >
+                <span data-i18n="faq.q4" class="font-display font-bold text-navy text-base sm:text-lg leading-snug">
+                  Do you provide warranty support?
+                </span>
+                <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-ambercta-hover shrink-0 transition-transform duration-200" aria-hidden="true"></i>
+              </button>
+              <div id="faq-answer-4" class="faq-panel hidden px-5 sm:px-6 pb-5 pt-0 border-t border-slate-100">
+                <p data-i18n="faq.a4" class="pt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Yes, warranty support depends on the type of work and material grade selected.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SERVICE AREAS WE COVER (Right above Footer)
+           ================================================================ -->
+      <section id="service-areas" class="py-14 sm:py-16 bg-white border-t border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+          <p data-i18n="areas.eyebrow" class="text-ambercta-hover font-semibold text-sm mb-2">Where We Work</p>
+          <h2 data-i18n="areas.heading" class="font-display font-bold text-navy tracking-tight text-balance" style="font-size: clamp(1.6rem, 3vw, 2.25rem);">
+            Service Areas We Cover
+          </h2>
+
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-canvas border border-slate-200 text-navy text-sm font-semibold shadow-sm">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-ambercta-hover shrink-0" aria-hidden="true"></i>
+              <span data-i18n="areas.alwal">Alwal</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-canvas border border-slate-200 text-navy text-sm font-semibold shadow-sm">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-ambercta-hover shrink-0" aria-hidden="true"></i>
+              <span data-i18n="areas.bollaram">Bollaram</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-canvas border border-slate-200 text-navy text-sm font-semibold shadow-sm">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-ambercta-hover shrink-0" aria-hidden="true"></i>
+              <span data-i18n="areas.secunderabad">Secunderabad</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-canvas border border-slate-200 text-navy text-sm font-semibold shadow-sm">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-ambercta-hover shrink-0" aria-hidden="true"></i>
+              <span data-i18n="areas.lbnagar">LB Nagar</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-canvas border border-slate-200 text-navy text-sm font-semibold shadow-sm">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-ambercta-hover shrink-0" aria-hidden="true"></i>
+              <span data-i18n="areas.dilsukhnagar">Dilsukhnagar</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-canvas border border-slate-200 text-navy text-sm font-semibold shadow-sm">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-ambercta-hover shrink-0" aria-hidden="true"></i>
+              <span data-i18n="areas.koti">Koti</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-canvas border border-slate-200 text-navy text-sm font-semibold shadow-sm">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-ambercta-hover shrink-0" aria-hidden="true"></i>
+              <span data-i18n="areas.uppal">Uppal</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-navy/5 border border-navy/20 text-navy text-sm font-bold shadow-sm">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-ambercta-hover shrink-0" aria-hidden="true"></i>
+              <span data-i18n="areas.hyderabad">Hyderabad &amp; Nearby Areas</span>
+            </span>
+          </div>
+
+          <p class="mt-6 text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+            <span data-i18n="areas.subtitle">Not sure if we cover your area? Send us a WhatsApp message to check availability.</span>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================
+         8. CLEAN FOOTER
+         ================================================================ -->
+    <footer class="bg-navy text-slate-300 border-t border-white/10 pb-20 md:pb-0">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+          <!-- Brand Column -->
+          <div class="md:col-span-4">
+            <a href="#top" class="inline-flex items-center gap-2.5 text-white font-display font-bold text-xl tracking-tight">
+              <span class="w-8 h-8 rounded-lg bg-white/10 text-white inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 11L12 4l9 7" />
+                  <path d="M5 10v10h14V10" />
+                  <path d="M9 15h6" stroke="#F59E0B" />
+                  <path d="M9 18h6" stroke="#F59E0B" />
+                </svg>
+              </span>
+              <span>Susheela Engineers</span>
+            </a>
+            <p class="mt-4 text-sm leading-relaxed text-slate-300 max-w-sm">
+              Trusted civil contracting, waterproofing, flooring, and home maintenance services built on solid preparation and honest site assessments.
+            </p>
+          </div>
+
+          <!-- Quick Service Links -->
+          <div class="md:col-span-5">
+            <h3 class="font-display font-semibold text-white text-sm tracking-wide mb-4">Quick Service Links</h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+              <li><button type="button" data-select-service="Chemical Waterproofing" class="hover:text-ambercta transition-colors text-left">Chemical Waterproofing</button></li>
+              <li><button type="button" data-select-service="Plastering & Elevation Work" class="hover:text-ambercta transition-colors text-left">Plastering &amp; Elevation Work</button></li>
+              <li><button type="button" data-select-service="Terrace Coating & Cool Roof" class="hover:text-ambercta transition-colors text-left">Terrace Coating &amp; Cool Roof</button></li>
+              <li><button type="button" data-select-service="Electrical Services" class="hover:text-ambercta transition-colors text-left">Electrical Services</button></li>
+              <li><button type="button" data-select-service="Sump & Tank Leakage Rectification" class="hover:text-ambercta transition-colors text-left">Sump &amp; Tank Rectification</button></li>
+              <li><button type="button" data-select-service="Solar Panel Cleaning" class="hover:text-ambercta transition-colors text-left">Solar Panel Cleaning</button></li>
+              <li><button type="button" data-select-service="Marble Flooring & Polishing" class="hover:text-ambercta transition-colors text-left">Marble Flooring &amp; Polishing</button></li>
+              <li><button type="button" data-select-service="Pest Control" class="hover:text-ambercta transition-colors text-left">Pest Control</button></li>
+            </ul>
+          </div>
+
+          <!-- Direct Contact Column -->
+          <div class="md:col-span-3">
+            <h3 class="font-display font-semibold text-white text-sm tracking-wide mb-4">Contact</h3>
+            <ul class="space-y-3 text-sm">
+              <li>
+                <a
+                  href="tel:+919985135154"
+                  data-phone-link
+                  class="inline-flex items-center gap-2.5 hover:text-ambercta transition-colors tabular-nums"
+                >
+                  <i data-lucide="phone" class="w-4 h-4 text-ambercta shrink-0" aria-hidden="true"></i>
+                  <span data-phone-display>+91 99851 35154</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/919985135154"
+                  data-whatsapp-link
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2.5 hover:text-ambercta transition-colors"
+                >
+                  <i data-lucide="message-circle" class="w-4 h-4 text-[#25D366] shrink-0" aria-hidden="true"></i>
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://maps.app.goo.gl/MPJdomFwjBu35jTUA?g_st=aw"
+                  data-review-link
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2.5 hover:text-ambercta transition-colors"
+                >
+                  <i data-lucide="star" class="w-4 h-4 text-ambercta shrink-0" aria-hidden="true"></i>
+                  <span>Review Us on Google</span>
+                </a>
+              </li>
+              <li class="pt-1">
+                <button
+                  type="button"
+                  id="share-whatsapp-btn"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-[#25D366] text-white hover:text-navy font-semibold text-xs sm:text-sm transition-colors border border-white/15 w-full sm:w-auto justify-center sm:justify-start"
+                >
+                  <i data-lucide="share-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  <span data-i18n="footer.shareWhatsapp">Share on WhatsApp</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  id="save-contact-btn"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-ambercta hover:bg-ambercta-hover text-navy font-bold text-xs sm:text-sm transition-colors w-full sm:w-auto justify-center sm:justify-start"
+                >
+                  <span data-i18n="footer.saveContact">📇 Save Contact to Phone</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  id="install-app-btn"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-transparent hover:bg-white/10 text-slate-300 hover:text-white font-medium text-xs transition-colors border border-white/15 w-full sm:w-auto justify-center sm:justify-start"
+                >
+                  <i data-lucide="smartphone" class="w-3.5 h-3.5 text-ambercta shrink-0" aria-hidden="true"></i>
+                  <span data-i18n="footer.saveShortcut">Save Shortcut / Add to Home Screen</span>
+                </button>
+                <div
+                  id="install-app-tip"
+                  role="status"
+                  class="hidden mt-2.5 rounded-xl bg-white/10 border border-white/15 p-3 text-xs text-slate-200 leading-relaxed"
+                >
+                  <div class="flex items-start justify-between gap-2">
+                    <p data-i18n="footer.installTip">
+                      Tap your browser Share or Menu (⋮) button and select “Add to Home Screen” to save Susheela Engineers for quick access.
+                    </p>
+                    <button
+                      type="button"
+                      id="install-tip-close"
+                      aria-label="Close tip"
+                      class="text-slate-400 hover:text-white shrink-0 p-0.5"
+                    >
+                      <i data-lucide="x" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-7 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-slate-400">
+          <p>&copy; <span id="copyright-year">2026</span> Susheela Engineers. All rights reserved.</p>
+          <div class="flex items-center gap-4">
+            <a href="#services" class="hover:text-white transition-colors">Services</a>
+            <a href="#our-work" class="hover:text-white transition-colors">Our Work</a>
+            <a href="#reviews" class="hover:text-white transition-colors">Reviews</a>
+            <a href="#quote" class="hover:text-white transition-colors">Get Quote</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ================================================================
+         7. FLOATING WHATSAPP BUTTON
+         ================================================================ -->
+    <a
+      href="https://wa.me/919985135154"
+      data-whatsapp-link
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with Susheela Engineers on WhatsApp"
+      class="group fixed bottom-20 right-4 md:bottom-5 md:right-5 z-50 inline-flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white shadow-xl transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+    >
+      <span class="wa-pulse-ring absolute inset-0 rounded-full bg-[#25D366] pointer-events-none" aria-hidden="true"></span>
+      <svg class="relative w-6 h-6 md:w-7 md:h-7 fill-white" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.37a9.87 9.87 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.46-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+      </svg>
+      <!-- Desktop hover label -->
+      <span
+        class="pointer-events-none hidden sm:block absolute right-16 whitespace-nowrap px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold shadow-lg opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200"
+      >
+        Chat on WhatsApp
+      </span>
+    </a>
+
+    <!-- Mobile Sticky Bottom Action Bar (Visible ONLY on mobile md:hidden) -->
+    <nav
+      aria-label="Mobile quick actions"
+      class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,41,66,0.1)]"
+    >
+      <div class="grid grid-cols-2 gap-2.5 px-3 py-2.5">
+        <a
+          href="tel:+919985135154"
+          data-phone-link
+          class="h-11 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-sm inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors whitespace-nowrap"
+        >
+          <span data-i18n="mobile.callNow">📞 Call Now</span>
+        </a>
+        <a
+          href="#quote"
+          class="h-11 rounded-xl bg-ambercta hover:bg-ambercta-hover text-navy font-bold text-sm inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors whitespace-nowrap"
+        >
+          <span data-i18n="mobile.getQuote">💬 Get Quote</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- ================================================================
+         INTERACTIVE MAP PICKER MODAL (Leaflet.js + OpenStreetMap)
+         ================================================================ -->
+    <div
+      id="map-picker-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="map-picker-title"
+      class="hidden fixed inset-0 z-[60] bg-navy-dark/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center"
+    >
+      <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+        <!-- Modal Header -->
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h3 id="map-picker-title" class="font-display font-bold text-navy text-lg leading-tight">
+              Pin Your Site Location
+            </h3>
+            <p id="map-picker-hint" class="text-xs text-slate-600 mt-0.5">
+              Tap anywhere on the map or drag the pin to mark your exact site location.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="map-close-btn"
+            aria-label="Close map picker"
+            class="w-9 h-9 rounded-lg border border-slate-200 text-navy hover:bg-canvas inline-flex items-center justify-center shrink-0 transition-colors"
+          >
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- GPS Action Strip -->
+        <div class="px-5 py-2.5 bg-canvas border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <span id="map-gps-status" class="text-xs text-slate-600 flex-1 min-w-[180px]">
+            Checking live GPS location...
+          </span>
+          <button
+            type="button"
+            id="map-locate-btn"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-navy hover:text-white hover:border-navy text-navy text-xs font-semibold transition-colors whitespace-nowrap disabled:opacity-60 disabled:cursor-wait"
+          >
+            <span>🎯 Locate Me (Live GPS)</span>
+          </button>
+        </div>
+
+        <!-- Leaflet Map Canvas -->
+        <div id="leaflet-map" class="w-full h-[320px] sm:h-[400px] bg-slate-100 relative z-0"></div>
+
+        <!-- Modal Footer -->
+        <div class="px-5 py-3.5 bg-white border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p id="map-coords-readout" class="text-xs font-medium text-slate-600 tabular-nums">
+            Selected: 17.385000, 78.486700
+          </p>
+          <div class="flex items-center gap-2.5 justify-end">
+            <button
+              type="button"
+              id="map-cancel-btn"
+              class="h-10 px-4 rounded-lg border border-slate-300 text-navy hover:bg-canvas text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              id="map-confirm-btn"
+              class="h-10 px-5 rounded-lg bg-ambercta hover:bg-ambercta-hover text-navy text-sm font-bold shadow-sm transition-colors whitespace-nowrap"
+            >
+              Confirm Location
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         VANILLA JAVASCRIPT
+         ================================================================ -->
+    <script>
+      /**
+       * ================================================================
+       * EASY CONFIGURATION — Update contact details anytime:
+       *   1. phoneDigits: your 10-digit WhatsApp/phone number (no +91)
+       *   2. googleReviewUrl: your Google Business Profile review link
+       * ================================================================
+       */
+      const SITE_CONFIG = {
+        businessName: 'Susheela Engineers',
+        phoneDigits: '99851 35154',
+        googleReviewUrl: 'https://maps.app.goo.gl/MPJdomFwjBu35jTUA?g_st=aw',
+      };
+
+      /**
+       * ================================================================
+       * ENGLISH / TELUGU TRANSLATION DICTIONARY
+       * Add or refine any translated string below.
+       * ================================================================
+       */
+      const I18N = {
+        en: {
+          'nav.services': 'Services',
+          'nav.work': 'Our Work',
+          'nav.reviews': 'Reviews',
+          'nav.quote': 'Get Quote',
+          'nav.callNow': 'Call Now',
+          'hero.eyebrow': 'Susheela Engineers · Civil Contracting & Home Services',
+          'hero.headline': 'Reliable Waterproofing, Flooring & Civil Solutions',
+          'hero.subtitle':
+            'Engineered leak protection, mirror-finish flooring, exterior restoration, and essential home maintenance delivered with quality materials and clean workmanship that lasts.',
+          'hero.ctaPrimary': 'Book Free Site Visit',
+          'hero.ctaWhatsapp': 'Chat on WhatsApp',
+          'hero.trust1': 'Free Site Inspection',
+          'hero.trust2': 'Graded Civil Materials',
+          'hero.trust3': 'Residential & Commercial',
+          'services.eyebrow': 'Our Services',
+          'services.heading': 'Complete Protection & Finish for Every Surface',
+          'services.subtitle':
+            'From stopping persistent roof seepage to mirror-polishing marble floors and maintaining solar installations, tap any service below to pre-fill your free inspection request.',
+          'services.customLink': 'Request a custom site visit',
+          'common.getQuote': 'Get quote',
+          'svc.chemical.title': 'Chemical Waterproofing',
+          'svc.terrace.title': 'Terrace Coating & Cool Roof',
+          'svc.bathroom.title': 'Bathroom Leakage & Waterproofing',
+          'svc.sump.title': 'Sump & Tank Leakage Rectification',
+          'svc.crack.title': 'Crack Filling & Painting',
+          'svc.marble.title': 'Marble Flooring & Polishing',
+          'svc.plaster.title': 'Plastering & Elevation Work',
+          'svc.electrical.title': 'Electrical Services',
+          'svc.solar.title': 'Solar Panel Cleaning',
+          'svc.pest.title': 'Pest Control',
+          'svc.multiple.title': 'Multiple Services / General Inquiry',
+          'work.eyebrow': 'Our Work',
+          'work.heading': 'See the Difference Proper Preparation Makes',
+          'work.subtitle':
+            'Drag or swipe the divider below to compare weathered concrete seepage before treatment with a seamless, heat-reflective waterproof finish.',
+          'quote.eyebrow': 'Free Site Inspection',
+          'quote.heading': 'Get Your Best Quote Directly on WhatsApp',
+          'quote.subtitle':
+            'Every building surface and leak path is different. Share your service requirement below and your formatted request opens directly in WhatsApp—no long typing needed.',
+          'form.title': 'Request a Free Inspection',
+          'form.subtitle': 'Fill in the quick details below—we open a ready-to-send WhatsApp message for you.',
+          'form.serviceLabel': 'Select Service / Problem',
+          'form.chooseService': 'Choose a service...',
+          'form.locationLabel': 'Location / Area',
+          'form.noteLabel': 'Short Note About the Problem',
+          'form.optional': '(Optional)',
+          'form.pricingNote':
+            'Exact cost depends on site condition & material grade. Get the best price after a quick inspection.',
+          'form.submitBtn': 'Get Best Quote on WhatsApp',
+          'form.useLocation': '\uD83D\uDCCD Pick on Map / Use Current Location',
+          'reviews.eyebrow': 'Customer Reviews',
+          'reviews.heading': 'Trusted by Homeowners & Property Managers',
+          'reviews.subtitle': 'Straightforward engineering, neat site cleanup, and dependable follow-through after every job.',
+          'reviews.ctaBtn': 'Review Us on Google',
+          'dyn.areaLabel': 'Approximate Area (sq. ft.)',
+          'dyn.areaPlaceholder': 'e.g., 1200 sq. ft.',
+          'dyn.bathLabel': 'Number of Bathrooms',
+          'dyn.bathDefault': 'Select number of bathrooms...',
+          'dyn.solarLabel': 'System Capacity (kW) / Number of Panels',
+          'dyn.solarPlaceholder': 'e.g., 3 kW or 10 panels',
+          'dyn.tankLabel': 'Tank Capacity (Liters)',
+          'dyn.tankPlaceholder': 'e.g., 2000L Sump or 1000L Overhead Tank',
+          'dyn.pestLabel': 'Property Size',
+          'dyn.pestDefault': 'Select property size...',
+          'dyn.elecLabel': 'Type of Work',
+          'dyn.elecPlaceholder': 'e.g., Repair, Fan/Light fitting, Full Wiring',
+          'trust.inspection': 'Free Site Inspection',
+          'trust.materials': 'Quality Materials (Fosroc / SBR)',
+          'trust.ontime': 'On-Time Completion',
+          'trust.warranty': 'Warranty Support',
+          'form.visitDateLabel': 'Preferred Visit Date',
+          'form.visitTimeLabel': 'Preferred Time Slot',
+          'form.slotAny': 'Any Time',
+          'form.slotMorning': 'Morning 9 AM – 12 PM',
+          'form.slotAfternoon': 'Afternoon 12 PM – 4 PM',
+          'form.slotEvening': 'Evening 4 PM – 7 PM',
+          'faq.eyebrow': 'Quick Help',
+          'faq.heading': 'Frequently Asked Questions',
+          'faq.subtitle': 'Common questions about our inspection process, timelines, materials, and warranty support.',
+          'faq.q1': 'Is the site inspection free?',
+          'faq.a1': 'Yes, we offer a free site visit and inspection before giving the final estimate.',
+          'faq.q2': 'How long does waterproofing work take?',
+          'faq.a2': 'Most bathroom and terrace waterproofing jobs are typically completed in 1 to 3 days depending on the area and site condition.',
+          'faq.q3': 'Which materials do you use?',
+          'faq.a3': 'We generally use trusted brands like Fosroc, SBR, and quality waterproofing chemicals suited to each problem.',
+          'faq.q4': 'Do you provide warranty support?',
+          'faq.a4': 'Yes, warranty support depends on the type of work and material grade selected.',
+          'footer.shareWhatsapp': 'Share on WhatsApp',
+          'footer.saveShortcut': 'Save Shortcut / Add to Home Screen',
+          'footer.installTip': 'Tap your browser Share or Menu (⋮) button and select “Add to Home Screen” to save Susheela Engineers for quick access.',
+          'banner.combo': '✨ Combo Offer: Book Terrace Waterproofing + Sump Cleaning together & get our best package quote!',
+          'how.eyebrow': 'Simple Process',
+          'how.heading': 'How It Works',
+          'how.step1Label': 'Step 1',
+          'how.step1Title': 'Send Request',
+          'how.step1Desc': 'Select service & location on WhatsApp',
+          'how.step2Label': 'Step 2',
+          'how.step2Title': 'Free Site Visit',
+          'how.step2Desc': 'We inspect the problem at your site',
+          'how.step3Label': 'Step 3',
+          'how.step3Title': 'Best Quote & Work',
+          'how.step3Desc': 'Clear estimate & on-time completion',
+          'areas.eyebrow': 'Where We Work',
+          'areas.heading': 'Service Areas We Cover',
+          'areas.alwal': 'Alwal',
+          'areas.bollaram': 'Bollaram',
+          'areas.secunderabad': 'Secunderabad',
+          'areas.lbnagar': 'LB Nagar',
+          'areas.dilsukhnagar': 'Dilsukhnagar',
+          'areas.koti': 'Koti',
+          'areas.uppal': 'Uppal',
+          'areas.hyderabad': 'Hyderabad & Nearby Areas',
+          'areas.subtitle': 'Not sure if we cover your area? Send us a WhatsApp message to check availability.',
+          'mobile.callNow': '📞 Call Now',
+          'mobile.getQuote': '💬 Get Quote',
+          'form.updatesOptIn': 'Send me occasional seasonal tips & combo offers on WhatsApp',
+          'form.saveNumberTip': 'Tip: Save our number for free seasonal waterproofing reminders & quick help anytime.',
+          'form.urgentLeakage': '🚨 Urgent / Active Leakage (Need Quick Visit)',
+          'footer.saveContact': '📇 Save Contact to Phone',
+        },
+        te: {
+          'nav.services': 'సేవలు',
+          'nav.work': 'మా పనులు',
+          'nav.reviews': 'సమీక్షలు',
+          'nav.quote': 'కొటేషన్',
+          'nav.callNow': 'కాల్ చేయండి',
+          'hero.eyebrow': 'సుశీల ఇంజనీర్స్ · సివిల్ కాంట్రాక్టింగ్ & హోమ్ సర్వీసెస్',
+          'hero.headline': 'నమ్మకమైన వాటర్‌ప్రూఫింగ్, ఫ్లోరింగ్ & సివిల్ సేవలు',
+          'hero.subtitle':
+            'దీర్ఘకాలం నిలిచే లీకేజీ నివారణ, మిర్రర్-ఫినిష్ ఫ్లోరింగ్, ఎలివేషన్ పనులు మరియు నాణ్యమైన మెటీరియల్‌తో గృహ నిర్వహణ సేవలు.',
+          'hero.ctaPrimary': 'ఉచిత సైట్ విజిట్ బుక్ చేయండి',
+          'hero.ctaWhatsapp': 'వాట్సాప్‌లో చాట్ చేయండి',
+          'hero.trust1': 'ఉచిత సైట్ తనిఖీ',
+          'hero.trust2': 'నాణ్యమైన సివిల్ మెటీరియల్స్',
+          'hero.trust3': 'నివాస & వాణిజ్య భవనాలు',
+          'services.eyebrow': 'మా సేవలు',
+          'services.heading': 'ప్రతి ఉపరితలానికి సంపూర్ణ రక్షణ & ఫినిషింగ్',
+          'services.subtitle':
+            'పైకప్పు లీకేజీ నివారణ నుండి మార్బుల్ పాలిషింగ్ మరియు సోలార్ ప్యానెల్ క్లీనింగ్ వరకు, మీకు కావలసిన సేవపై క్లిక్ చేసి ఉచిత తనిఖీని బుక్ చేసుకోండి.',
+          'services.customLink': 'ప్రత్యేక సైట్ విజిట్ అభ్యర్థించండి',
+          'common.getQuote': 'కొటేషన్ పొందండి',
+          'svc.chemical.title': 'కెమికల్ వాటర్‌ప్రూఫింగ్',
+          'svc.terrace.title': 'టెర్రేస్ కోటింగ్ & కూల్ రూఫ్',
+          'svc.bathroom.title': 'బాత్రూమ్ లీకేజీ & వాటర్‌ప్రూఫింగ్',
+          'svc.sump.title': 'సంపూ & ట్యాంక్ లీకేజీ మరమ్మత్తు',
+          'svc.crack.title': 'క్రాక్ ఫిల్లింగ్ & పెయింటింగ్',
+          'svc.marble.title': 'మార్బుల్ ఫ్లోరింగ్ & పాలిషింగ్',
+          'svc.plaster.title': 'ప్లాస్టరింగ్ & ఎలివేషన్ పనులు',
+          'svc.electrical.title': 'ఎలక్ట్రికల్ సేవలు',
+          'svc.solar.title': 'సోలార్ ప్యానెల్ క్లీనింగ్',
+          'svc.pest.title': 'పెస్ట్ కంట్రోల్',
+          'svc.multiple.title': 'బహుళ సేవలు / సాధారణ విచారణ',
+          'work.eyebrow': 'మా పనులు',
+          'work.heading': 'సరైన పనితనం తేడాను ప్రత్యక్షంగా చూడండి',
+          'work.subtitle':
+            'పనికి ముందు పాత కాంక్రీట్ స్థితిని మరియు వాటర్‌ప్రూఫింగ్ తర్వాత ఫలితాన్ని పోల్చడానికి స్లైడర్‌ను ఎడమ లేదా కుడికి జరపండి.',
+          'quote.eyebrow': 'ఉచిత సైట్ తనిఖీ',
+          'quote.heading': 'నేరుగా వాట్సాప్‌లో ఉత్తమ కొటేషన్ పొందండి',
+          'quote.subtitle':
+            'ప్రతి భవనం పరిస్థితి వేరుగా ఉంటుంది. క్రింది వివరాలు నింపితే మీ సందేశం నేరుగా వాట్సాప్‌లో సిద్ధంగా తెరుచుకుంటుంది.',
+          'form.title': 'ఉచిత తనిఖీ అభ్యర్థించండి',
+          'form.subtitle': 'క్రింది వివరాలు నమోదు చేయండి — వాట్సాప్ సందేశం వెంటనే సిద్ధమవుతుంది.',
+          'form.serviceLabel': 'సేవ / సమస్యను ఎంచుకోండి',
+          'form.chooseService': 'సేవను ఎంచుకోండి...',
+          'form.locationLabel': 'లొకేషన్ / ప్రాంతం',
+          'form.noteLabel': 'సమస్య గురించి చిన్న గమనిక',
+          'form.optional': '(ఐచ్ఛికం)',
+          'form.pricingNote':
+            'ఖచ్చితమైన ధర సైట్ పరిస్థితి & మెటీరియల్ గ్రేడ్‌పై ఆధారపడి ఉంటుంది. తనిఖీ తర్వాత ఉత్తమ ధర పొందండి.',
+          'form.submitBtn': 'వాట్సాప్‌లో ఉత్తమ కొటేషన్ పొందండి',
+          'form.useLocation': '\uD83D\uDCCD మ్యాప్‌లో ఎంచుకోండి / ప్రస్తుత లొకేషన్',
+          'reviews.eyebrow': 'కస్టమర్ సమీక్షలు',
+          'reviews.heading': 'ఇంటి యజమానుల నమ్మకాన్ని గెలుచుకున్న సేవలు',
+          'reviews.subtitle': 'నిజాయితీ ఇంజనీరింగ్, శుభ్రమైన పనితనం మరియు సకాలంలో సేవలు.',
+          'reviews.ctaBtn': 'గూగుల్‌లో సమీక్షించండి',
+          'dyn.areaLabel': 'సుమారు విస్తీర్ణం (చ.అ.)',
+          'dyn.areaPlaceholder': 'ఉదా: 1200 sq. ft.',
+          'dyn.bathLabel': 'బాత్రూమ్‌ల సంఖ్య',
+          'dyn.bathDefault': 'బాత్రూమ్‌ల సంఖ్య ఎంచుకోండి...',
+          'dyn.solarLabel': 'సిస్టమ్ సామర్థ్యం (kW) / ప్యానెల్స్ సంఖ్య',
+          'dyn.solarPlaceholder': 'ఉదా: 3 kW లేదా 10 ప్యానెల్స్',
+          'dyn.tankLabel': 'ట్యాంక్ సామర్థ్యం (లీటర్లు)',
+          'dyn.tankPlaceholder': 'ఉదా: 2000L సంపూ లేదా 1000L ఓవర్‌హెడ్ ట్యాంక్',
+          'dyn.pestLabel': 'ప్రాపర్టీ పరిమాణం',
+          'dyn.pestDefault': 'ప్రాపర్టీ పరిమాణం ఎంచుకోండి...',
+          'dyn.elecLabel': 'పని రకం',
+          'dyn.elecPlaceholder': 'ఉదా: రిపేర్, ఫ్యాన్/లైట్ ఫిట్టింగ్, ఫుల్ వైరింగ్',
+          'trust.inspection': 'ఉచిత సైట్ తనిఖీ',
+          'trust.materials': 'నాణ్యమైన మెటీరియల్స్ (Fosroc / SBR)',
+          'trust.ontime': 'సకాలంలో పని పూర్తి',
+          'trust.warranty': 'వారంటీ సపోర్ట్',
+          'form.visitDateLabel': 'సైట్ విజిట్ తేదీ',
+          'form.visitTimeLabel': 'సౌకర్యవంతమైన సమయం',
+          'form.slotAny': 'ఏ సమయమైనా',
+          'form.slotMorning': 'ఉదయం 9 AM – 12 PM',
+          'form.slotAfternoon': 'మధ్యాహ్నం 12 PM – 4 PM',
+          'form.slotEvening': 'సాయంత్రం 4 PM – 7 PM',
+          'faq.eyebrow': 'త్వరిత సహాయం',
+          'faq.heading': 'సాధారణంగా అడిగే ప్రశ్నలు',
+          'faq.subtitle': 'మా తనిఖీ విధానం, పని సమయం, మెటీరియల్స్ మరియు వారంటీ సపోర్ట్ గురించిన వివరాలు.',
+          'faq.q1': 'సైట్ తనిఖీ ఉచితమా?',
+          'faq.a1': 'అవును, తుది అంచనా ఇచ్చే ముందు మేము ఉచిత సైట్ విజిట్ మరియు తనిఖీని అందిస్తాము.',
+          'faq.q2': 'వాటర్‌ప్రూఫింగ్ పనికి ఎంత సమయం పడుతుంది?',
+          'faq.a2': 'బాత్రూమ్ మరియు టెర్రేస్ వాటర్‌ప్రూఫింగ్ పనులు విస్తీర్ణం మరియు సైట్ పరిస్థితిని బట్టి సాధారణంగా 1 నుండి 3 రోజులలో పూర్తవుతాయి.',
+          'faq.q3': 'మీరు ఏ మెటీరియల్స్ వాడతారు?',
+          'faq.a3': 'ప్రతి సమస్యకు తగినట్లుగా Fosroc, SBR మరియు నాణ్యమైన వాటర్‌ప్రూఫింగ్ కెమికల్స్ వంటి నమ్మకమైన బ్రాండ్‌లను సాధారణంగా ఉపయోగిస్తాము.',
+          'faq.q4': 'మీరు వారంటీ సపోర్ట్ ఇస్తారా?',
+          'faq.a4': 'అవును, ఎంచుకున్న పని రకం మరియు మెటీరియల్ గ్రేడ్ ఆధారంగా వారంటీ సపోర్ట్ అందించబడుతుంది.',
+          'footer.shareWhatsapp': 'వాట్సాప్‌లో షేర్ చేయండి',
+          'footer.saveShortcut': 'షార్ట్‌కట్ సేవ్ / హోమ్ స్క్రీన్‌కు జోడించండి',
+          'footer.installTip': 'మీ బ్రౌజర్ Share లేదా Menu (⋮) బటన్‌పై ట్యాప్ చేసి “Add to Home Screen” ఎంచుకుని సుశీల ఇంజనీర్స్‌ను త్వరగా యాక్సెస్ చేయడానికి సేవ్ చేసుకోండి.',
+          'banner.combo': '✨ కాంబో ఆఫర్: టెర్రేస్ వాటర్‌ప్రూఫింగ్ + సంపూ క్లీనింగ్ కలిపి బుక్ చేసుకోండి మరియు మా ఉత్తమ ప్యాకేజీ కొటేషన్ పొందండి!',
+          'how.eyebrow': 'సులభమైన విధానం',
+          'how.heading': 'ఇది ఎలా పనిచేస్తుంది',
+          'how.step1Label': 'దశ 1',
+          'how.step1Title': 'అభ్యర్థన పంపండి',
+          'how.step1Desc': 'వాట్సాప్‌లో సేవ & లొకేషన్ ఎంచుకోండి',
+          'how.step2Label': 'దశ 2',
+          'how.step2Title': 'ఉచిత సైట్ విజిట్',
+          'how.step2Desc': 'మేము మీ సైట్‌లో సమస్యను తనిఖీ చేస్తాము',
+          'how.step3Label': 'దశ 3',
+          'how.step3Title': 'ఉత్తమ కొటేషన్ & పని',
+          'how.step3Desc': 'స్పష్టమైన అంచనా & సకాలంలో పని పూర్తి',
+          'areas.eyebrow': 'మేము సేవలు అందించే ప్రాంతాలు',
+          'areas.heading': 'మా సర్వీస్ ప్రాంతాలు',
+          'areas.alwal': 'అల్వాల్',
+          'areas.bollaram': 'బొల్లారం',
+          'areas.secunderabad': 'సికింద్రాబాద్',
+          'areas.lbnagar': 'ఎల్బీ నగర్',
+          'areas.dilsukhnagar': 'దిల్‌సుఖ్‌నగర్',
+          'areas.koti': 'కోటి',
+          'areas.uppal': 'ఉప్పల్',
+          'areas.hyderabad': 'హైదరాబాద్ & సమీప ప్రాంతాలు',
+          'areas.subtitle': 'మీ ప్రాంతంలో మా సేవలు ఉన్నాయో లేదో సందేహమా? అందుబాటులో ఉందో తెలుసుకోవడానికి వాట్సాప్ మెసేజ్ పంపండి.',
+          'mobile.callNow': '📞 కాల్ చేయండి',
+          'mobile.getQuote': '💬 కొటేషన్',
+          'form.updatesOptIn': 'వాట్సాప్‌లో అప్పుడప్పుడు సీజనల్ సూచనలు & కాంబో ఆఫర్లు పంపండి',
+          'form.saveNumberTip': 'చిట్కా: ఉచిత సీజనల్ వాటర్‌ప్రూఫింగ్ రిమైండర్‌లు & ఎప్పుడైనా త్వరిత సహాయం కోసం మా నంబర్‌ను సేవ్ చేసుకోండి.',
+          'form.urgentLeakage': '🚨 అత్యవసర / చురుకైన లీకేజీ (త్వరిత విజిట్ కావాలి)',
+          'footer.saveContact': '📇 కాంటాక్ట్‌ను ఫోన్‌లో సేవ్ చేయండి',
+        },
+      };
+
+      (function initSusheelaSite() {
+        // 1. Initialize Lucide icons
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+
+        // 2. Sync contact links & copyright year from SITE_CONFIG
+        const cleanDigits = SITE_CONFIG.phoneDigits.replace(/\s+/g, '');
+        const telHref = 'tel:+91' + cleanDigits;
+        const waBaseHref = 'https://wa.me/91' + cleanDigits;
+        const displayPhone = '+91 ' + SITE_CONFIG.phoneDigits;
+
+        document.querySelectorAll('[data-phone-link]').forEach(function (el) {
+          el.setAttribute('href', telHref);
+        });
+        document.querySelectorAll('[data-phone-display]').forEach(function (el) {
+          el.textContent = displayPhone;
+        });
+        document.querySelectorAll('[data-whatsapp-link]').forEach(function (el) {
+          el.setAttribute('href', waBaseHref);
+        });
+        document.querySelectorAll('[data-review-link]').forEach(function (el) {
+          el.setAttribute('href', SITE_CONFIG.googleReviewUrl);
+        });
+
+        const yearEl = document.getElementById('copyright-year');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        // 3. Sticky header subtle elevation on scroll
+        const header = document.getElementById('site-header');
+        if (header) {
+          window.addEventListener(
+            'scroll',
+            function () {
+              if (window.scrollY > 12) {
+                header.classList.add('shadow-md');
+              } else {
+                header.classList.remove('shadow-md');
+              }
+            },
+            { passive: true }
+          );
+        }
+
+        // 4. Mobile menu drawer toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        function setMobileMenu(open) {
+          if (!menuBtn || !mobileNav || !iconOpen || !iconClose) return;
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          mobileNav.classList.toggle('hidden', !open);
+          iconOpen.classList.toggle('hidden', open);
+          iconClose.classList.toggle('hidden', !open);
+        }
+
+        if (menuBtn) {
+          menuBtn.addEventListener('click', function () {
+            const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+            setMobileMenu(!isExpanded);
+          });
+        }
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMobileMenu(false);
+          });
+        });
+
+        // 5. Scroll reveal animations (compositor-only, respects reduced motion)
+        const revealEls = document.querySelectorAll('.reveal');
+        const prefersReduced =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+          revealEls.forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        } else {
+          const observer = new IntersectionObserver(
+            function (entries, obs) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+          );
+          revealEls.forEach(function (el) {
+            observer.observe(el);
+          });
+        }
+
+        // 6. Interactive Before & After Drag Slider
+        const compareSlider = document.getElementById('compare-slider');
+        const compareBeforeLayer = document.getElementById('compare-before-layer');
+        const compareHandle = document.getElementById('compare-handle');
+
+        function updateComparison(percent) {
+          const clamped = Math.max(5, Math.min(95, Number(percent)));
+          if (compareBeforeLayer) {
+            compareBeforeLayer.style.clipPath = 'inset(0 ' + (100 - clamped) + '% 0 0)';
+          }
+          if (compareHandle) {
+            compareHandle.style.left = clamped + '%';
+          }
+          if (compareSlider && String(compareSlider.value) !== String(clamped)) {
+            compareSlider.value = String(clamped);
+          }
+        }
+
+        if (compareSlider) {
+          compareSlider.addEventListener('input', function (event) {
+            updateComparison(event.target.value);
+          });
+          compareSlider.addEventListener('change', function (event) {
+            updateComparison(event.target.value);
+          });
+        }
+
+        document.querySelectorAll('[data-compare-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-compare-preset');
+            if (target !== null) {
+              updateComparison(target);
+            }
+          });
+        });
+
+        // 7. Dynamic measurement / quantity field configuration per selected service
+        const serviceSelect = document.getElementById('service-select');
+        const dynamicLabel = document.getElementById('dynamic-field-label');
+        const areaInput = document.getElementById('area-input');
+        const dynamicSelectWrapper = document.getElementById('dynamic-select-wrapper');
+        const dynamicSelect = document.getElementById('dynamic-select');
+        const areaPresets = document.getElementById('area-presets');
+        const locationInput = document.getElementById('location-input');
+        const noteInput = document.getElementById('note-input');
+        const quoteSection = document.getElementById('quote');
+
+        let currentLang = 'en';
+        function t(key, fallback) {
+          const dict = I18N[currentLang] || I18N.en;
+          return dict[key] !== undefined ? dict[key] : (I18N.en[key] !== undefined ? I18N.en[key] : fallback);
+        }
+
+        const DEFAULT_FIELD_CONFIG = {
+          type: 'input',
+          label: 'Approximate Area (sq. ft.)',
+          labelKey: 'dyn.areaLabel',
+          messageLabel: 'Approx. Area',
+          placeholder: 'e.g., 1200 sq. ft.',
+          placeholderKey: 'dyn.areaPlaceholder',
+          inputMode: 'numeric',
+          showPresets: true,
+          tabular: true,
+          appendSqFt: true,
+        };
+
+        const SERVICE_FIELD_MAP = {
+          'Bathroom Leakage & Waterproofing': {
+            type: 'select',
+            label: 'Number of Bathrooms',
+            labelKey: 'dyn.bathLabel',
+            messageLabel: 'Number of Bathrooms',
+            defaultOption: 'Select number of bathrooms...',
+            defaultOptionKey: 'dyn.bathDefault',
+            options: ['1', '2', '3', '4+'],
+          },
+          'Solar Panel Cleaning': {
+            type: 'input',
+            label: 'System Capacity (kW) / Number of Panels',
+            labelKey: 'dyn.solarLabel',
+            messageLabel: 'System Capacity / Panels',
+            placeholder: 'e.g., 3 kW or 10 panels',
+            placeholderKey: 'dyn.solarPlaceholder',
+            inputMode: 'text',
+            showPresets: false,
+            tabular: false,
+            appendSqFt: false,
+          },
+          'Sump & Tank Leakage Rectification': {
+            type: 'input',
+            label: 'Tank Capacity (Liters)',
+            labelKey: 'dyn.tankLabel',
+            messageLabel: 'Tank Capacity (Liters)',
+            placeholder: 'e.g., 2000L Sump or 1000L Overhead Tank',
+            placeholderKey: 'dyn.tankPlaceholder',
+            inputMode: 'text',
+            showPresets: false,
+            tabular: false,
+            appendSqFt: false,
+          },
+          'Pest Control': {
+            type: 'select',
+            label: 'Property Size',
+            labelKey: 'dyn.pestLabel',
+            messageLabel: 'Property Size',
+            defaultOption: 'Select property size...',
+            defaultOptionKey: 'dyn.pestDefault',
+            options: [
+              '1 BHK',
+              '2 BHK',
+              '3 BHK',
+              'Independent House / Villa',
+              'Commercial / Shop',
+            ],
+          },
+          'Electrical Services': {
+            type: 'input',
+            label: 'Type of Work',
+            labelKey: 'dyn.elecLabel',
+            messageLabel: 'Type of Work',
+            placeholder: 'e.g., Repair, Fan/Light fitting, Full Wiring',
+            placeholderKey: 'dyn.elecPlaceholder',
+            inputMode: 'text',
+            showPresets: false,
+            tabular: false,
+            appendSqFt: false,
+          },
+        };
+
+        let activeFieldConfig = DEFAULT_FIELD_CONFIG;
+
+        function getFieldConfig(serviceName) {
+          return SERVICE_FIELD_MAP[serviceName] || DEFAULT_FIELD_CONFIG;
+        }
+
+        function updateDynamicField(serviceName, shouldResetValue) {
+          const nextConfig = getFieldConfig(serviceName);
+          const prevLabel = activeFieldConfig.label;
+          activeFieldConfig = nextConfig;
+
+          if (dynamicLabel) {
+            dynamicLabel.textContent = t(nextConfig.labelKey, nextConfig.label);
+          }
+
+          if (nextConfig.type === 'select') {
+            if (dynamicLabel) dynamicLabel.setAttribute('for', 'dynamic-select');
+            if (areaInput) {
+              areaInput.classList.add('hidden');
+              if (shouldResetValue && prevLabel !== nextConfig.label) areaInput.value = '';
+            }
+            if (areaPresets) areaPresets.classList.add('hidden');
+            if (dynamicSelectWrapper) dynamicSelectWrapper.classList.remove('hidden');
+
+            if (dynamicSelect) {
+              const needsRebuild =
+                shouldResetValue || prevLabel !== nextConfig.label || dynamicSelect.options.length === 0;
+              if (needsRebuild) {
+                dynamicSelect.innerHTML = '';
+                const placeholderOpt = document.createElement('option');
+                placeholderOpt.value = '';
+                placeholderOpt.textContent = t(nextConfig.defaultOptionKey, nextConfig.defaultOption);
+                placeholderOpt.selected = true;
+                placeholderOpt.disabled = true;
+                dynamicSelect.appendChild(placeholderOpt);
+
+                nextConfig.options.forEach(function (optValue) {
+                  const opt = document.createElement('option');
+                  opt.value = optValue;
+                  opt.textContent = optValue;
+                  dynamicSelect.appendChild(opt);
+                });
+              } else if (dynamicSelect.options.length > 0 && dynamicSelect.options[0].disabled) {
+                dynamicSelect.options[0].textContent = t(nextConfig.defaultOptionKey, nextConfig.defaultOption);
+              }
+            }
+          } else {
+            if (dynamicLabel) dynamicLabel.setAttribute('for', 'area-input');
+            if (dynamicSelectWrapper) dynamicSelectWrapper.classList.add('hidden');
+            if (areaInput) {
+              areaInput.classList.remove('hidden');
+              areaInput.setAttribute('placeholder', t(nextConfig.placeholderKey, nextConfig.placeholder));
+              areaInput.setAttribute('inputmode', nextConfig.inputMode);
+              areaInput.classList.toggle('tabular-nums', Boolean(nextConfig.tabular));
+              if (shouldResetValue && prevLabel !== nextConfig.label) areaInput.value = '';
+            }
+            if (areaPresets) {
+              areaPresets.classList.toggle('hidden', !nextConfig.showPresets);
+            }
+          }
+        }
+
+        if (serviceSelect) {
+          serviceSelect.addEventListener('change', function () {
+            updateDynamicField(serviceSelect.value, true);
+            hideFormMessages();
+          });
+          // Sync on initial load (useful if browser restores form state)
+          updateDynamicField(serviceSelect.value, false);
+        }
+
+        // Service card / footer click pre-selects service in quote form and scrolls smoothly
+        document.querySelectorAll('[data-select-service]').forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            const serviceName = trigger.getAttribute('data-select-service');
+            if (serviceSelect && serviceName) {
+              serviceSelect.value = serviceName;
+              updateDynamicField(serviceName, true);
+              hideFormMessages();
+            }
+            if (quoteSection) {
+              quoteSection.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+            }
+            setTimeout(function () {
+              const targetControl = activeFieldConfig.type === 'select' ? dynamicSelect : areaInput;
+              if (targetControl) {
+                targetControl.focus({ preventScroll: true });
+              }
+            }, 450);
+          });
+        });
+
+        // 8. Quick area preset buttons
+        document.querySelectorAll('[data-area-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const preset = btn.getAttribute('data-area-preset');
+            if (areaInput && preset) {
+              areaInput.value = preset;
+              areaInput.focus();
+            }
+          });
+        });
+
+        // 8b. Interactive Leaflet.js Map Picker Modal (OpenStreetMap + GPS)
+        const useLocationBtn = document.getElementById('use-location-btn');
+        const locationStatus = document.getElementById('location-status');
+        const mapModal = document.getElementById('map-picker-modal');
+        const mapCloseBtn = document.getElementById('map-close-btn');
+        const mapCancelBtn = document.getElementById('map-cancel-btn');
+        const mapConfirmBtn = document.getElementById('map-confirm-btn');
+        const mapLocateBtn = document.getElementById('map-locate-btn');
+        const mapGpsStatus = document.getElementById('map-gps-status');
+        const mapCoordsReadout = document.getElementById('map-coords-readout');
+        const mapContainer = document.getElementById('leaflet-map');
+
+        const HYDERABAD_COORDS = [17.3850, 78.4867];
+        let DEFAULT_LOCATION_BTN_TEXT = t('form.useLocation', '\uD83D\uDCCD Pick on Map / Use Current Location');
+        let detectedLocationUrl = '';
+        let leafletMap = null;
+        let mapMarker = null;
+        let pendingLat = HYDERABAD_COORDS[0];
+        let pendingLng = HYDERABAD_COORDS[1];
+
+        function clearLocationStatus() {
+          if (!locationStatus) return;
+          locationStatus.textContent = '';
+          locationStatus.className = 'hidden mt-2 text-xs leading-snug';
+        }
+
+        function showLocationSuccess(mapsUrl) {
+          if (!locationStatus) return;
+          locationStatus.innerHTML = '';
+          const prefix = document.createTextNode('Location pin ready — ');
+          const link = document.createElement('a');
+          link.href = mapsUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = 'View on Google Maps';
+          link.className = 'font-semibold text-navy underline hover:text-ambercta-hover';
+          locationStatus.appendChild(prefix);
+          locationStatus.appendChild(link);
+          locationStatus.className = 'mt-2 text-xs leading-snug text-emerald-800';
+        }
+
+        function updatePendingCoords(lat, lng, shouldPan) {
+          pendingLat = Number(lat);
+          pendingLng = Number(lng);
+          if (mapMarker) {
+            mapMarker.setLatLng([pendingLat, pendingLng]);
+          }
+          if (shouldPan && leafletMap) {
+            leafletMap.setView([pendingLat, pendingLng], Math.max(leafletMap.getZoom(), 15));
+          }
+          if (mapCoordsReadout) {
+            mapCoordsReadout.textContent =
+              'Selected: ' + pendingLat.toFixed(6) + ', ' + pendingLng.toFixed(6);
+          }
+        }
+
+        function initLeafletMap() {
+          if (leafletMap || !mapContainer || typeof window.L === 'undefined') return;
+          leafletMap = window.L.map(mapContainer, {
+            center: [pendingLat, pendingLng],
+            zoom: 12,
+            zoomControl: true,
+          });
+
+          window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors',
+          }).addTo(leafletMap);
+
+          mapMarker = window.L.marker([pendingLat, pendingLng], { draggable: true }).addTo(leafletMap);
+
+          mapMarker.on('dragend', function () {
+            const pos = mapMarker.getLatLng();
+            updatePendingCoords(pos.lat, pos.lng, false);
+          });
+
+          leafletMap.on('click', function (e) {
+            updatePendingCoords(e.latlng.lat, e.latlng.lng, false);
+          });
+        }
+
+        const GPS_UNAVAILABLE_MSG =
+          'GPS blocked or unavailable. Please tap on the map to drop the pin or type your area manually.';
+        const LOCATE_BTN_LABEL = '🎯 Locate Me (Live GPS)';
+
+        function setGpsStatus(message, tone) {
+          if (!mapGpsStatus) return;
+          mapGpsStatus.textContent = message;
+          if (tone === 'error') {
+            mapGpsStatus.className = 'text-xs font-semibold text-amber-800 flex-1 min-w-[180px]';
+          } else if (tone === 'success') {
+            mapGpsStatus.className = 'text-xs font-semibold text-emerald-800 flex-1 min-w-[180px]';
+          } else {
+            mapGpsStatus.className = 'text-xs text-slate-600 flex-1 min-w-[180px]';
+          }
+        }
+
+        function setLocateBtnState(isLoading) {
+          if (!mapLocateBtn) return;
+          mapLocateBtn.disabled = isLoading;
+          const span = mapLocateBtn.querySelector('span');
+          if (span) span.textContent = isLoading ? 'Detecting...' : LOCATE_BTN_LABEL;
+        }
+
+        function locateUserOnMap() {
+          if (!navigator.geolocation) {
+            setLocateBtnState(false);
+            setGpsStatus(GPS_UNAVAILABLE_MSG, 'error');
+            return;
+          }
+
+          setLocateBtnState(true);
+          setGpsStatus('Fetching your live GPS coordinates...', 'neutral');
+
+          try {
+            navigator.geolocation.getCurrentPosition(
+              function (position) {
+                const liveLat = position.coords.latitude;
+                const liveLng = position.coords.longitude;
+                updatePendingCoords(liveLat, liveLng, false);
+                if (leafletMap) {
+                  leafletMap.invalidateSize(false);
+                  leafletMap.setView([liveLat, liveLng], 17, { animate: true });
+                }
+                setGpsStatus('Live GPS location found. Adjust the pin if needed.', 'success');
+                setLocateBtnState(false);
+              },
+              function () {
+                setLocateBtnState(false);
+                setGpsStatus(GPS_UNAVAILABLE_MSG, 'error');
+              },
+              { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+            );
+          } catch (_err) {
+            setLocateBtnState(false);
+            setGpsStatus(GPS_UNAVAILABLE_MSG, 'error');
+          }
+        }
+
+        function openMapPicker() {
+          if (!mapModal) return;
+          hideFormMessages();
+          mapModal.classList.remove('hidden');
+          document.body.classList.add('overflow-hidden');
+
+          if (typeof window.L === 'undefined') {
+            if (mapGpsStatus) {
+              mapGpsStatus.textContent =
+                'Map library failed to load. Please close and type your area manually.';
+            }
+            return;
+          }
+
+          initLeafletMap();
+          updatePendingCoords(pendingLat, pendingLng, false);
+
+          // Ensure tiles render cleanly after modal becomes visible
+          setTimeout(function () {
+            if (leafletMap) {
+              leafletMap.invalidateSize();
+            }
+          }, 120);
+
+          if (!detectedLocationUrl) {
+            locateUserOnMap();
+          }
+        }
+
+        function closeMapPicker() {
+          if (!mapModal) return;
+          mapModal.classList.add('hidden');
+          document.body.classList.remove('overflow-hidden');
+        }
+
+        if (locationInput) {
+          locationInput.addEventListener('input', function () {
+            if (detectedLocationUrl && locationInput.value.trim() !== 'Location Pinned on Map') {
+              detectedLocationUrl = '';
+              clearLocationStatus();
+            }
+          });
+        }
+
+        if (useLocationBtn) {
+          useLocationBtn.addEventListener('click', openMapPicker);
+        }
+        if (mapCloseBtn) {
+          mapCloseBtn.addEventListener('click', closeMapPicker);
+        }
+        if (mapCancelBtn) {
+          mapCancelBtn.addEventListener('click', closeMapPicker);
+        }
+        if (mapLocateBtn) {
+          mapLocateBtn.addEventListener('click', function () {
+            locateUserOnMap();
+          });
+        }
+        if (mapConfirmBtn) {
+          mapConfirmBtn.addEventListener('click', function () {
+            const lat = pendingLat.toFixed(6);
+            const lng = pendingLng.toFixed(6);
+            detectedLocationUrl = 'https://maps.google.com/?q=' + lat + ',' + lng;
+
+            if (locationInput) {
+              locationInput.value = 'Location Pinned on Map';
+            }
+            showLocationSuccess(detectedLocationUrl);
+            closeMapPicker();
+          });
+        }
+        if (mapModal) {
+          mapModal.addEventListener('click', function (event) {
+            if (event.target === mapModal) closeMapPicker();
+          });
+        }
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && mapModal && !mapModal.classList.contains('hidden')) {
+            closeMapPicker();
+          }
+        });
+
+        // 9. Smart WhatsApp Quote Form submission
+        const form = document.getElementById('whatsapp-quote-form');
+        const formError = document.getElementById('form-error');
+        const formSuccess = document.getElementById('form-success');
+        const fallbackLink = document.getElementById('whatsapp-fallback-link');
+
+        function hideFormMessages() {
+          if (formError) formError.classList.add('hidden');
+          if (formSuccess) formSuccess.classList.add('hidden');
+        }
+
+        function showError(message) {
+          if (!formError) return;
+          formError.textContent = message;
+          formError.classList.remove('hidden');
+          if (formSuccess) formSuccess.classList.add('hidden');
+        }
+
+        if (form) {
+          form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            hideFormMessages();
+
+            const service = serviceSelect ? serviceSelect.value.trim() : '';
+            const location = locationInput ? locationInput.value.trim() : '';
+            const note = noteInput ? noteInput.value.trim() : '';
+            const fieldConfig = getFieldConfig(service);
+            const rawMeasurement =
+              fieldConfig.type === 'select'
+                ? dynamicSelect
+                  ? dynamicSelect.value.trim()
+                  : ''
+                : areaInput
+                  ? areaInput.value.trim()
+                  : '';
+
+            if (!service) {
+              showError('Please select a service or problem before continuing.');
+              if (serviceSelect) serviceSelect.focus();
+              return;
+            }
+            if (!location) {
+              showError('Please enter your location or area so we can schedule an inspection.');
+              if (locationInput) locationInput.focus();
+              return;
+            }
+
+            let formattedMeasurement = rawMeasurement;
+            if (!formattedMeasurement) {
+              formattedMeasurement = 'To be confirmed during inspection';
+            } else if (fieldConfig.appendSqFt && !/sq/i.test(formattedMeasurement)) {
+              formattedMeasurement += ' sq. ft.';
+            }
+
+            const urgentCheckbox = document.getElementById('urgent-leakage-checkbox');
+            const isUrgent = Boolean(urgentCheckbox && urgentCheckbox.checked);
+
+            const lines = [];
+            if (isUrgent) {
+              lines.push('Priority: 🚨 URGENT VISIT NEEDED', '');
+            }
+            lines.push(
+              'Hello ' + SITE_CONFIG.businessName + ',',
+              'I would like to book a free site visit and get the best quote.',
+              '',
+              'Service / Problem: ' + service,
+              fieldConfig.messageLabel + ': ' + formattedMeasurement,
+              'Location: ' + location
+            );
+            if (detectedLocationUrl) {
+              lines.push('Google Maps Location: ' + detectedLocationUrl);
+            }
+            if (note) {
+              lines.push('Problem Note: ' + note);
+            }
+            const visitDate = visitDateInput ? visitDateInput.value.trim() : '';
+            const visitTime = visitTimeSelect ? visitTimeSelect.value.trim() : '';
+            if (visitDate) {
+              lines.push('Preferred Visit Date: ' + visitDate);
+            }
+            if (visitTime) {
+              lines.push('Preferred Time Slot: ' + visitTime);
+            }
+            const updatesCheckbox = document.getElementById('wa-updates-checkbox');
+            const updatesChoice = updatesCheckbox && updatesCheckbox.checked ? 'Yes' : 'No';
+            lines.push('Updates: ' + updatesChoice);
+            lines.push('', 'Please share your available time for the site inspection.');
+
+            const encodedMessage = encodeURIComponent(lines.join('\n'));
+            const whatsappUrl = waBaseHref + '?text=' + encodedMessage;
+
+            if (fallbackLink) {
+              fallbackLink.setAttribute('href', whatsappUrl);
+            }
+            if (formSuccess) {
+              formSuccess.classList.remove('hidden');
+            }
+
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+          });
+        }
+
+        // 9b. Visit date/time controls (prevent selecting past dates)
+        const visitDateInput = document.getElementById('visit-date-input');
+        const visitTimeSelect = document.getElementById('visit-time-select');
+        if (visitDateInput) {
+          const today = new Date();
+          const yyyy = today.getFullYear();
+          const mm = String(today.getMonth() + 1).padStart(2, '0');
+          const dd = String(today.getDate()).padStart(2, '0');
+          visitDateInput.setAttribute('min', yyyy + '-' + mm + '-' + dd);
+        }
+
+        // 9c. Quick Help FAQ Accordion
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const panelId = btn.getAttribute('aria-controls');
+            const panel = panelId ? document.getElementById(panelId) : null;
+            const icon = btn.querySelector('.faq-icon');
+            const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+            // Close other panels for clean accordion behavior
+            faqToggles.forEach(function (otherBtn) {
+              if (otherBtn === btn) return;
+              otherBtn.setAttribute('aria-expanded', 'false');
+              const otherId = otherBtn.getAttribute('aria-controls');
+              const otherPanel = otherId ? document.getElementById(otherId) : null;
+              const otherIcon = otherBtn.querySelector('.faq-icon');
+              if (otherPanel) otherPanel.classList.add('hidden');
+              if (otherIcon) otherIcon.classList.remove('rotate-180');
+            });
+
+            btn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+            if (panel) panel.classList.toggle('hidden', isExpanded);
+            if (icon) icon.classList.toggle('rotate-180', !isExpanded);
+          });
+        });
+
+        // 9d. Share Website on WhatsApp Button
+        const shareWhatsappBtn = document.getElementById('share-whatsapp-btn');
+        if (shareWhatsappBtn) {
+          shareWhatsappBtn.addEventListener('click', function () {
+            const shareText =
+              'Check out ' +
+              SITE_CONFIG.businessName +
+              ' for reliable waterproofing, marble polishing, flooring & civil home services. Book a free site visit here: ' +
+              window.location.href;
+            const shareUrl = 'https://wa.me/?text=' + encodeURIComponent(shareText);
+            window.open(shareUrl, '_blank', 'noopener,noreferrer');
+          });
+        }
+
+        // 9e. Save Shortcut / Add to Home Screen (beforeinstallprompt + inline fallback tip)
+        const installAppBtn = document.getElementById('install-app-btn');
+        const installAppTip = document.getElementById('install-app-tip');
+        const installTipClose = document.getElementById('install-tip-close');
+        let deferredInstallPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', function (event) {
+          event.preventDefault();
+          deferredInstallPrompt = event;
+        });
+
+        if (installAppBtn) {
+          installAppBtn.addEventListener('click', function () {
+            if (deferredInstallPrompt) {
+              deferredInstallPrompt.prompt();
+              deferredInstallPrompt.userChoice.then(function () {
+                deferredInstallPrompt = null;
+              });
+            } else if (installAppTip) {
+              installAppTip.classList.toggle('hidden');
+            }
+          });
+        }
+        if (installTipClose && installAppTip) {
+          installTipClose.addEventListener('click', function () {
+            installAppTip.classList.add('hidden');
+          });
+        }
+
+        // 9f. Save Contact to Phone (vCard .vcf download)
+        const saveContactBtn = document.getElementById('save-contact-btn');
+        if (saveContactBtn) {
+          saveContactBtn.addEventListener('click', function () {
+            const intlPhone = '+91' + cleanDigits;
+            const vcardLines = [
+              'BEGIN:VCARD',
+              'VERSION:3.0',
+              'N:' + SITE_CONFIG.businessName + ';;;;',
+              'FN:' + SITE_CONFIG.businessName,
+              'ORG:' + SITE_CONFIG.businessName,
+              'TEL;TYPE=CELL,VOICE:' + intlPhone,
+              'NOTE:Waterproofing, Flooring & Civil Services',
+              'END:VCARD',
+            ];
+            const blob = new Blob([vcardLines.join('\r\n') + '\r\n'], {
+              type: 'text/vcard;charset=utf-8',
+            });
+            const blobUrl = URL.createObjectURL(blob);
+            const downloadLink = document.createElement('a');
+            downloadLink.href = blobUrl;
+            downloadLink.download = 'Susheela_Engineers.vcf';
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+            setTimeout(function () {
+              URL.revokeObjectURL(blobUrl);
+            }, 1500);
+          });
+        }
+
+        // 9g. Dismissible Combo Offer Banner (remembered for current session)
+        const comboOfferBanner = document.getElementById('combo-offer-banner');
+        const offerBannerClose = document.getElementById('offer-banner-close');
+        try {
+          if (comboOfferBanner && window.sessionStorage.getItem('susheela_banner_dismissed') === '1') {
+            comboOfferBanner.classList.add('hidden');
+          }
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+        if (offerBannerClose && comboOfferBanner) {
+          offerBannerClose.addEventListener('click', function () {
+            comboOfferBanner.classList.add('hidden');
+            try {
+              window.sessionStorage.setItem('susheela_banner_dismissed', '1');
+            } catch (e) {
+              // Ignore storage restrictions
+            }
+          });
+        }
+
+        // 10. English / Telugu Language Switcher (persisted in localStorage)
+        function applyLanguage(lang) {
+          currentLang = lang === 'te' ? 'te' : 'en';
+          document.documentElement.setAttribute('lang', currentLang);
+
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            const key = el.getAttribute('data-i18n');
+            if (key && I18N[currentLang] && I18N[currentLang][key] !== undefined) {
+              el.textContent = I18N[currentLang][key];
+            }
+          });
+
+          DEFAULT_LOCATION_BTN_TEXT = t('form.useLocation', '\uD83D\uDCCD Use Current Location');
+          if (useLocationBtn && !useLocationBtn.disabled) {
+            useLocationBtn.textContent = DEFAULT_LOCATION_BTN_TEXT;
+          }
+
+          if (serviceSelect) {
+            updateDynamicField(serviceSelect.value, false);
+          }
+
+          document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+            const isActive = btn.getAttribute('data-lang-btn') === currentLang;
+            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            btn.classList.toggle('bg-navy', isActive);
+            btn.classList.toggle('text-white', isActive);
+            btn.classList.toggle('text-slate-700', !isActive);
+            btn.classList.toggle('hover:text-navy', !isActive);
+          });
+
+          try {
+            window.localStorage.setItem('susheela_lang', currentLang);
+          } catch (e) {
+            // Ignore storage restrictions
+          }
+        }
+
+        document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const chosen = btn.getAttribute('data-lang-btn');
+            applyLanguage(chosen);
+          });
+        });
+
+        try {
+          const savedLang = window.localStorage.getItem('susheela_lang');
+          if (savedLang === 'te' || savedLang === 'en') {
+            applyLanguage(savedLang);
+          }
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Susheela Engineers",
+  "description": "Civil contracting and home services website for Susheela Engineers offering waterproofing, cool roof coatings, marble polishing, sump rectification, plastering, electrical, solar cleaning, and pest control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
