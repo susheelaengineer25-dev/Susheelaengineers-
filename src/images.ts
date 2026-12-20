@@ -6,7 +6,17 @@ import marbleFlooringImg from './assets/images/marble_flooring_polish_1797735437
 import sumpTankImg from './assets/images/sump_tank_waterproofing_1797735437259.jpg';
 import exteriorElevationImg from './assets/images/exterior_elevation_work_1797735439036.jpg';
 
-const IMAGE_MAP: Record<string, string> = {
+export {
+  heroBgImg,
+  heroCardImg,
+  terraceAfterImg,
+  terraceBeforeImg,
+  marbleFlooringImg,
+  sumpTankImg,
+  exteriorElevationImg,
+};
+
+export const IMAGE_MAP: Record<string, string> = {
   'hero-bg-img': heroBgImg,
   'hero-card-img': heroCardImg,
   'compare-after-img': terraceAfterImg,
